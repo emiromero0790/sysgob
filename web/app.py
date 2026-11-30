@@ -15,6 +15,7 @@ GRUPOS = {
     "analisis": config.ANALISIS,
     "indices": config.INDICES,
     "evaluacion": config.EVALUACION,
+    "aprendizaje": config.APRENDIZAJE,
 }
 
 DESCRIPCIONES = {
@@ -29,7 +30,15 @@ DESCRIPCIONES = {
     "ofertas_tecnologias.csv": "Relación N:M entre ofertas y tecnologías.",
     "estadisticas.json": "Agregados del corpus por fuente, área, nivel y modalidad.",
     "texto.json": "Frecuencias, n-gramas, palabras vacías y muestras del preprocesamiento.",
-    "resultados.json": "Precisión, recall, MAP y nDCG de las tres estrategias.",
+    "resultados.json": "Precisión, recall, MAP y nDCG de las cuatro estrategias.",
+    "versiones.json": "Experimento por versiones: qué técnica mejoró o empeoró la búsqueda.",
+    "avance1.json": "Evaluación guardada en el avance 1.",
+    "avance2.json": "Evaluación guardada en el avance 2.",
+    "clasificacion.json": "Comparación de clasificadores de área con validación cruzada.",
+    "predicciones.json": "Área predicha por el clasificador para cada oferta.",
+    "clasificador.joblib": "Modelo de clasificación entrenado (scikit-learn).",
+    "agrupamiento.json": "Temas descubiertos con K-Means y proyección t-SNE.",
+    "embeddings_descripcion.npy": "Embeddings de las descripciones usados por el clasificador.",
     "lexico.json.gz": "Índice invertido comprimido (término → postings).",
     "vectores.npy": "Matriz densa de embeddings (documentos × 384).",
     "vectorial.faiss": "Índice FAISS IndexFlatIP.",
@@ -94,11 +103,10 @@ def _esquema():
         esquema = []
         for tabla in tablas:
             columnas = []
+            foraneas = {f[3] for f in conexion.execute(f"PRAGMA foreign_key_list({tabla})")}
             for columna in conexion.execute(f"PRAGMA table_info({tabla})"):
-                rol = "PK" if columna[5] else ""
-                if columna[3] == 0 and tabla == "ofertas":
-                    rol = "PK"
-                columnas.append({"nombre": columna[1], "tipo": columna[2], "rol": rol})
+                roles = (["PK"] if columna[5] else []) + (["FK"] if columna[1] in foraneas else [])
+                columnas.append({"nombre": columna[1], "tipo": columna[2], "rol": "/".join(roles)})
             filas = conexion.execute(f"SELECT COUNT(*) FROM {tabla}").fetchone()[0]
             esquema.append({"tabla": tabla, "filas": filas, "columnas": columnas})
         return esquema
@@ -161,6 +169,10 @@ def crear_app():
     app.json.ensure_ascii = False
     app.json.sort_keys = False
     motor = Motor()
+    if motor.rerank_disponible:
+        # El cross-encoder se carga en segundo plano para que la primera búsqueda no espere.
+        from aprendizaje import modelos
+        threading.Thread(target=modelos.cross_encoder, daemon=True).start()
 
     @app.get("/")
     def inicio():
@@ -170,14 +182,15 @@ def crear_app():
     def buscar():
         filtros = {
             campo: request.args.get(campo, "").strip()
-            for campo in ("modalidad", "nivel", "fuente", "area", "idioma")
+            for campo in ("modalidad", "nivel", "fuente", "area", "idioma", "tema")
         }
         filtros["tecnologias"] = [t for t in request.args.get("tecnologias", "").split(",") if t]
         try:
             k = max(1, min(100, int(request.args.get("k", config.RESULTADOS_POR_PAGINA))))
         except ValueError:
             k = config.RESULTADOS_POR_PAGINA
-        return jsonify(motor.buscar(request.args.get("q", ""), request.args.get("modo", "hibrido"), filtros, k))
+        modo_defecto = "rerank" if motor.rerank_disponible else "hibrido"
+        return jsonify(motor.buscar(request.args.get("q", ""), request.args.get("modo", modo_defecto), filtros, k))
 
     @app.get("/api/comparar")
     def comparar():
@@ -204,6 +217,25 @@ def crear_app():
             "texto": leer_json(config.ANALISIS_TEXTO),
             "vectorizacion": leer_json(config.INDICE_ESTRUCTURA),
             "peso_semantico": config.PESO_SEMANTICO,
+            "rerank": motor.rerank_disponible,
+            "modelo_reranking": config.MODELO_RERANKING,
+            "estrategia_tokens": config.ESTRATEGIA_TOKENS,
+            "temas": [{"id": g["id"], "nombre": g["nombre"], "tamano": g["tamano"]}
+                      for g in sorted(motor.grupos.values(), key=lambda g: -g["tamano"])],
+        })
+
+    @app.get("/api/aprendizaje")
+    def aprendizaje():
+        return jsonify({
+            "clasificacion": leer_json(config.CLASIFICACION),
+            "agrupamiento": leer_json(config.AGRUPAMIENTO),
+            "versiones": leer_json(config.RESULTADOS_VERSIONES),
+            "evaluacion": leer_json(config.RESULTADOS_EVALUACION),
+            "modelos": {
+                "embeddings": config.MODELO_EMBEDDINGS,
+                "reranking": config.MODELO_RERANKING,
+                "rerank_activo": motor.rerank_disponible,
+            },
         })
 
     @app.get("/api/texto")

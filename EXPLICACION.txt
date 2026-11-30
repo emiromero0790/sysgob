@@ -280,16 +280,52 @@ busqueda/motor.py   class Motor
 5. evaluacion/
 ------------------------------------------------------------------
 
-consultas.json  14 consultas de prueba, redactadas a proposito con sinonimos,
+consultas.json  28 consultas de prueba (14 originales + 14 nuevas), redactadas a proposito con sinonimos,
                 cada una con los criterios que debe cumplir una oferta para
                 contarse como relevante (area, nivel, modalidad, tecnologias).
                 Se evaluan las que tienen al menos un documento relevante
-                (13 en la corrida incluida).
+                (27 en la corrida incluida).
 metricas.py     precision_k, recall_k, precision_promedio (AP) y ndcg_k.
 evaluar.py
   cumple        decide si una oferta satisface los criterios.
-  evaluar       corre cada consulta en los tres modos, promedia y guarda
+  evaluar       corre cada consulta en los cuatro modos, promedia y guarda
                 data/evaluacion/resultados.json.
+
+
+versiones.py    Experimento por versiones (python main.py versiones). Evalua
+                con las mismas consultas: busqueda literal sin PLN, BM25 sin
+                reducir, con lemas, con raices, semantico, hibrido con lemas
+                (avance 2), hibrido con raices y el modo actual con
+                re-ranqueo. Compara cada paso consulta por consulta (cuantas
+                mejoran / empeoran) con la prueba de Wilcoxon y guarda
+                data/evaluacion/versiones.json. Tambien lee el historial de
+                data/evaluacion/historial/avance1.json y avance2.json.
+
+
+------------------------------------------------------------------
+5b. aprendizaje/  (APRENDIZAJE AUTOMATICO Y MODELOS PREENTRENADOS)
+------------------------------------------------------------------
+
+modelos.py         Carga perezosa del bi-encoder (embeddings) y del
+                   cross-encoder (re-ranqueo) de Sentence-Transformers.
+clasificacion.py   python main.py clasificar. Etiquetas = area por reglas
+                   (sin "otra" ni "desarrollo general"); entrada = solo la
+                   descripcion. Compara linea base, Naive Bayes, regresion
+                   logistica, SVM (TF-IDF con y sin lematizar), regresion
+                   logistica sobre embeddings y zero-shot. Validacion cruzada
+                   estratificada de 5 pliegues; guarda metricas, matriz de
+                   confusion y reporte por clase. El mejor modelo se reentrena
+                   y predice el area de todo el corpus (predicciones.json).
+agrupamiento.py    python main.py agrupar. K-Means con k elegido por silueta
+                   sobre embeddings del perfil (titulo + tecnologias); compara
+                   contra texto completo, TF-IDF+LSA y aglomerativo con
+                   silueta, Davies-Bouldin, NMI y ARI. Nombra los temas con
+                   c-TF-IDF y proyecta con t-SNE para el mapa de la interfaz.
+
+busqueda/motor.py usa ambos resultados: cada tarjeta trae area_ml, confianza y
+tema; el filtro "tema" restringe por grupo; el modo "rerank" reordena los 30
+mejores del hibrido con el cross-encoder; el detalle incluye 5 ofertas
+similares por similitud coseno.
 
 
 ------------------------------------------------------------------

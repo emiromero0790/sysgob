@@ -475,9 +475,9 @@
   ],
   "lexico": {
     "documentos": 467,
-    "terminos": 15693,
-    "postings": 119430,
-    "longitud_promedio": 410.7,
+    "terminos": 13686,
+    "postings": 115806,
+    "longitud_promedio": 409.9,
     "modelo": "BM25 (k1=1.5, b=0.75)"
   }
 }

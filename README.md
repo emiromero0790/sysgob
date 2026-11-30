@@ -24,8 +24,16 @@ o francés. El corpus incluido tiene **467 ofertas** procesadas.
   índice invertido y embeddings densos.
 - Exportación del mismo corpus a CSV, JSON, JSONL, SQLite normalizado y
   documentos listos para MongoDB.
-- Interfaz con cinco vistas (Buscar, Comparar, Texto, Datos, Corpus), tema claro
-  y oscuro, filtros con conteos y dictado/lectura por voz con la Web Speech API.
+- **Aprendizaje automático**: clasificador supervisado del área (Naive Bayes,
+  regresión logística, SVM, embeddings y zero-shot comparados con validación
+  cruzada) y agrupamiento en temas con K-Means (silueta, NMI, ARI, t-SNE).
+- **Modelos de lenguaje preentrenados**: bi-encoder multilingüe para embeddings y
+  un cross-encoder que reordena los mejores resultados (modo "IA").
+- **Evaluación por versiones**: experimento que mide cuánto mejora o empeora cada
+  técnica de procesamiento de texto, con prueba de Wilcoxon por consulta.
+- Interfaz con siete vistas (Buscar, Comparar, Modelos IA, Evaluación, Texto,
+  Datos, Corpus), tema claro y oscuro, filtros con conteos, ofertas similares y
+  dictado/lectura por voz con la Web Speech API.
 
 ## Requisitos
 
@@ -68,9 +76,13 @@ También puede ejecutarse cada etapa por separado:
 | `python main.py procesar` | Limpia, extrae entidades, deduplica y guarda | `data/procesado/ofertas.csv`, `sysjobs.db`, JSON, JSONL |
 | `python main.py analizar` | Estadísticas del corpus y del texto | `data/analisis/estadisticas.json`, `texto.json` |
 | `python main.py indexar` | Índice BM25, embeddings, FAISS y TF-IDF | `data/indices/*` |
-| `python main.py evaluar` | Métricas de las tres estrategias | `data/evaluacion/resultados.json` |
+| `python main.py clasificar` | Entrena y compara clasificadores de área | `data/aprendizaje/clasificacion.json`, `predicciones.json` |
+| `python main.py agrupar` | Descubre temas con K-Means y proyecta con t-SNE | `data/aprendizaje/agrupamiento.json` |
+| `python main.py aprender` | Clasificar + agrupar | Todo lo anterior |
+| `python main.py evaluar` | Métricas de los cuatro modos de búsqueda | `data/evaluacion/resultados.json` |
+| `python main.py versiones` | Experimento: qué técnica mejoró o empeoró la búsqueda | `data/evaluacion/versiones.json` |
 | `python main.py exportar` | Regenera todos los formatos desde SQLite | CSV, JSON, JSONL y `data/no_relacional/*` |
-| `python main.py construir` | Ejecuta procesar, analizar, indexar y evaluar | Todo lo anterior |
+| `python main.py construir` | Ejecuta procesar, analizar, indexar, aprender, evaluar y versiones | Todo lo anterior |
 | `python main.py todo` | Acopio + construir | Todo lo anterior |
 | `python main.py buscar "python remoto"` | Búsqueda desde la terminal | Resultados en consola |
 | `python main.py web` | Servidor Flask | `http://127.0.0.1:5000` |
@@ -117,7 +129,9 @@ El mismo recorrido se aplica a las ofertas y a la consulta:
 7. **N-gramas**: bigramas y trigramas consecutivos para detectar expresiones.
 
 La estrategia de indexación se controla en `config.py` con `ESTRATEGIA_TOKENS`
-(`lema`, `derivada` o `palabra`). En la corrida incluida se obtuvieron 189,141
+(`lema`, `derivada` o `palabra`). Desde la tercera entrega el índice usa
+`derivada`: en el experimento por versiones las raíces dieron nDCG@10 de 0.545
+contra 0.480 de los lemas (los lemas incluso quedaron por debajo de no reducir). En la corrida incluida se obtuvieron 189,141
 tokens útiles, 15,648 lemas distintos y una reducción de ruido del 32.7 %.
 
 ## Vectorización e índices
@@ -166,22 +180,27 @@ python data/no_relacional/importar_mongo.py --drop
 
 ## Interfaz web
 
-- **Buscar**: consulta en lenguaje natural, tres modos de orden, filtros por
-  modalidad, nivel, área, tecnología, idioma y fuente, y dictado por micrófono.
-- **Comparar**: rankings léxico y semántico lado a lado, marcando las ofertas que
-  solo aparecen en uno de los dos.
+- **Buscar**: consulta en lenguaje natural, cuatro modos de orden (IA, híbrido,
+  significado, palabras), filtros por modalidad, nivel, tema, área, tecnología,
+  idioma y fuente, dictado por micrófono y un panel de detalle que explica por
+  qué aparece cada oferta y sugiere ofertas similares.
+- **Comparar**: rankings léxico, semántico y final con re-ranqueo lado a lado.
+- **Modelos IA**: comparación de clasificadores, matriz de confusión, desempeño
+  por clase, mapa de temas (t-SNE) y modelos preentrenados usados.
+- **Evaluación**: nDCG por versión, efecto de cada técnica con prueba de
+  Wilcoxon, métricas completas, resultados por consulta e historial de entregas.
 - **Texto**: pipeline paso a paso, comparación antes/después, frecuencias, nube de
   lemas, n-gramas y ejemplos de lematización/derivación.
 - **Datos**: tamaños, descargas, esquema relacional, documento de ejemplo,
   consultas listas y regeneración de exportaciones.
 - **Corpus**: embudo de limpieza, distribución por fuente/modalidad/nivel/área,
-  tecnologías, índice léxico, índice semántico, vectorización y evaluación.
+  tecnologías, índice léxico, índice semántico y vectorización.
 
 La voz usa las APIs del navegador: `SpeechRecognition` para dictar la consulta y
 `speechSynthesis` para escuchar ofertas y resúmenes. Funciona mejor en Chrome o
 Edge y requiere permisos de micrófono. No se envía audio al servidor.
 
-Atajos: `1`–`5` cambian de vista, `/` enfoca el buscador y `Esc` cierra el detalle,
+Atajos: `1`–`7` cambian de vista, `/` enfoca el buscador y `Esc` cierra el detalle,
 los filtros o detiene la lectura.
 
 ## API REST
@@ -189,9 +208,10 @@ los filtros o detiene la lectura.
 | Método | Ruta | Descripción |
 | --- | --- | --- |
 | GET | `/` | Interfaz web |
-| GET | `/api/buscar` | `q`, `modo`, `k`, `modalidad`, `nivel`, `area`, `idioma`, `fuente`, `tecnologias` |
-| GET | `/api/comparar?q=` | Comparación léxico vs semántico |
-| GET | `/api/oferta/<id>` | Detalle de una oferta |
+| GET | `/api/buscar` | `q`, `modo` (`rerank`, `hibrido`, `semantico`, `lexico`), `k`, `modalidad`, `nivel`, `area`, `idioma`, `fuente`, `tema`, `tecnologias` |
+| GET | `/api/comparar?q=` | Comparación léxico vs semántico vs final |
+| GET | `/api/oferta/<id>` | Detalle, área predicha, tema y ofertas similares |
+| GET | `/api/aprendizaje` | Clasificación, agrupamiento, versiones y evaluación |
 | GET | `/api/corpus` | Estadísticas, índices, evaluación, texto y vectorización |
 | GET | `/api/texto` | Análisis de texto |
 | GET | `/api/vectorizacion` | Resumen de la matriz TF-IDF y embeddings |
@@ -208,8 +228,9 @@ sysjobs/
 ├─ acopio/                 recolectores por portal
 ├─ procesamiento/          limpieza, lematización, entidades, estadísticas y exportación
 ├─ indexacion/             BM25, embeddings, FAISS y vectorización TF-IDF
-├─ busqueda/               motor híbrido y detalle de ofertas
-├─ evaluacion/             consultas, métricas y resultados
+├─ aprendizaje/            clasificación, agrupamiento y modelos preentrenados
+├─ busqueda/               motor híbrido, re-ranqueo y detalle de ofertas
+├─ evaluacion/             consultas, métricas, resultados y experimento por versiones
 ├─ web/                    Flask, plantilla, CSS y JavaScript
 └─ data/
    ├─ crudo/               ofertas originales en JSON
@@ -217,20 +238,78 @@ sysjobs/
    ├─ analisis/            estadísticas y texto
    ├─ indices/             índices léxico, semántico y TF-IDF
    ├─ no_relacional/       documentos para MongoDB
-   └─ evaluacion/          métricas
+   ├─ aprendizaje/         modelos entrenados, predicciones y temas
+   └─ evaluacion/          métricas, versiones e historial de avances
 ```
+
+## Aprendizaje automático
+
+### Clasificación del área (`aprendizaje/clasificacion.py`)
+
+Las reglas de `procesamiento/entidades.py` asignan el área con palabras del
+título; 144 de 467 ofertas quedan como "otra" o "desarrollo general". Con las
+320 ofertas etiquetadas se entrenan modelos que solo ven la **descripción**, para
+que tengan que aprender del contenido en vez de copiar la regla. Validación
+cruzada estratificada de 5 pliegues:
+
+| Modelo | Representación | Exactitud | F1-macro |
+| --- | --- | --- | --- |
+| Clase mayoritaria (línea base) | — | 0.481 | 0.081 |
+| Naive Bayes | TF-IDF lemas | 0.575 | 0.383 |
+| **Regresión logística** | **TF-IDF lemas** | **0.725** | **0.583** |
+| SVM lineal | TF-IDF sin lematizar | 0.731 | 0.574 |
+| SVM lineal | TF-IDF lemas | 0.731 | 0.557 |
+| Regresión logística | Embeddings preentrenados | 0.569 | 0.454 |
+| Zero-shot (sin entrenamiento) | Embeddings preentrenados | 0.409 | 0.307 |
+
+El mejor modelo se reentrena con todo y clasifica el corpus: 48 de las 144 ofertas
+sin área reciben una con confianza ≥ 50 %, que aparece en la interfaz como `IA`.
+
+### Agrupamiento en temas (`aprendizaje/agrupamiento.py`)
+
+K-Means con k elegido por silueta (k = 9). Con los embeddings del texto completo
+los grupos se formaban por idioma y por el texto corporativo de cada empresa
+(NMI con el área 0.131); con embeddings del perfil (título + tecnologías) los
+grupos corresponden a tipos de puesto (NMI 0.366). Cada tema se nombra con sus
+términos más distintivos (c-TF-IDF) y se proyecta en 2D con t-SNE.
+
+### Modelos preentrenados
+
+- `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`: embeddings para
+  la búsqueda semántica, ofertas similares, agrupamiento y zero-shot.
+- `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`: reordena los 30 mejores
+  candidatos del modo híbrido (modo `rerank`, "IA" en la interfaz). Si
+  sentence-transformers no está instalado, el modo se desactiva solo.
 
 ## Evaluación
 
-`python main.py evaluar` ejecuta 13 consultas de prueba en los tres modos y mide
-precisión, recall, MAP y nDCG@10. Los juicios de relevancia son automáticos: una
-oferta cuenta como relevante si sus campos extraídos cumplen los criterios de
-`evaluacion/consultas.json`. En la corrida incluida, el nDCG@10 promedio fue
-0.298 (léxico), 0.334 (semántico) y 0.353 (híbrido).
+`python main.py evaluar` ejecuta 28 consultas de prueba (27 con documentos
+relevantes) en los cuatro modos y mide precisión, recall, MAP y nDCG@10. Los
+juicios de relevancia son automáticos: una oferta cuenta como relevante si sus
+campos extraídos cumplen los criterios de `evaluacion/consultas.json`.
+
+`python main.py versiones` evalúa, con las mismas consultas, versiones
+acumulativas del buscador y compara cada paso consulta por consulta:
+
+| Versión | Técnica | nDCG@10 | Cambio |
+| --- | --- | --- | --- |
+| v0 | Búsqueda literal, sin PLN | 0.247 | — |
+| v1 | BM25 + limpieza y palabras vacías | 0.504 | +104 % (p = 0.001) |
+| v2 | + lematización | 0.480 | **−4.7 %** (p = 0.006) |
+| v3 | derivación en lugar de lemas | 0.545 | +13.5 % |
+| v4 | Semántico (embeddings) | 0.439 | −19.5 % frente a v3 |
+| v5 | Híbrido con lemas (avance 2) | 0.527 | — |
+| v6 | Híbrido con derivación | 0.565 | +7.2 % |
+| v7 | Híbrido + re-ranqueo (actual) | 0.584 | +3.3 % (p = 0.78) |
+
+De la versión anterior (v5) a la actual (v7) el nDCG@10 sube 10.8 %: mejora en
+13 consultas y empeora en 9 (Wilcoxon p = 0.16, todavía no significativo). La
+lematización empeoró la búsqueda y por eso el índice ahora usa raíces.
 
 Las métricas sirven para comparar estrategias entre sí, no como una medida
-absoluta de calidad. Para un análisis más riguroso conviene etiquetar a mano una
-muestra de resultados.
+absoluta de calidad. El peso del re-ranqueo y la estrategia de tokens se
+eligieron con estas mismas consultas, así que conviene confirmarlos con
+consultas nuevas o con una muestra etiquetada a mano.
 
 ## Notas y limitaciones
 

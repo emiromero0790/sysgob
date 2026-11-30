@@ -2,339 +2,339 @@
   "matriz": {
     "modelo": "TF-IDF con sublinear_tf y norma L2",
     "formato": "scipy.sparse.csr_matrix",
-    "archivo": "data\\indices\\matriz_tfidf.npz",
+    "archivo": "data/indices/matriz_tfidf.npz",
     "documentos": 467,
-    "dimensiones": 15693,
-    "valores_no_cero": 119430,
-    "densidad_pct": 1.63,
-    "celdas_totales": 7328631,
-    "tfidf_medio": 0.0567,
-    "tfidf_maximo": 0.33
+    "dimensiones": 13686,
+    "valores_no_cero": 115806,
+    "densidad_pct": 1.81,
+    "celdas_totales": 6391362,
+    "tfidf_medio": 0.0573,
+    "tfidf_maximo": 0.3403
   },
   "vocabulario": {
-    "terminos": 15693,
-    "archivo": "data\\indices\\vocabulario.json.gz",
+    "terminos": 13686,
+    "archivo": "data/indices/vocabulario.json.gz",
     "muestra": [
       {
-        "termino": "engineer",
-        "indice": 4878,
+        "termino": "engin",
+        "indice": 4210,
         "df": 304,
         "idf": 1.4282
       },
       {
+        "termino": "find",
+        "indice": 4970,
+        "df": 283,
+        "idf": 1.4995
+      },
+      {
         "termino": "team",
-        "indice": 13849,
+        "indice": 11996,
         "df": 281,
         "idf": 1.5066
       },
       {
         "termino": "job",
-        "indice": 7898,
+        "indice": 6817,
         "df": 280,
         "idf": 1.5101
       },
       {
-        "termino": "find",
-        "indice": 5796,
-        "df": 278,
-        "idf": 1.5173
-      },
-      {
         "termino": "arbeitnow",
-        "indice": 977,
+        "indice": 840,
         "df": 271,
         "idf": 1.5427
       },
       {
-        "termino": "work",
-        "indice": 15489,
-        "df": 255,
-        "idf": 1.6033
+        "termino": "experi",
+        "indice": 4683,
+        "df": 263,
+        "idf": 1.5725
       },
       {
-        "termino": "experience",
-        "indice": 5451,
-        "df": 251,
-        "idf": 1.619
+        "termino": "work",
+        "indice": 13490,
+        "df": 256,
+        "idf": 1.5994
       },
       {
         "termino": "data",
-        "indice": 3588,
+        "indice": 3101,
         "df": 244,
         "idf": 1.6472
       },
       {
+        "termino": "requ",
+        "indice": 10463,
+        "df": 243,
+        "idf": 1.6513
+      },
+      {
+        "termino": "develop",
+        "indice": 3455,
+        "df": 241,
+        "idf": 1.6595
+      },
+      {
+        "termino": "build",
+        "indice": 1861,
+        "df": 232,
+        "idf": 1.6974
+      },
+      {
         "termino": "role",
-        "indice": 12392,
+        "indice": 10695,
         "df": 231,
         "idf": 1.7017
       },
       {
-        "termino": "build",
-        "indice": 2102,
-        "df": 224,
-        "idf": 1.7324
-      },
-      {
-        "termino": "software",
-        "indice": 13129,
+        "termino": "person",
+        "indice": 9165,
         "df": 222,
         "idf": 1.7413
       },
       {
+        "termino": "softwar",
+        "indice": 11354,
+        "df": 222,
+        "idf": 1.7413
+      },
+      {
+        "termino": "manag",
+        "indice": 7665,
+        "df": 215,
+        "idf": 1.7732
+      },
+      {
+        "termino": "system",
+        "indice": 11896,
+        "df": 213,
+        "idf": 1.7825
+      },
+      {
         "termino": "design",
-        "indice": 3921,
-        "df": 209,
-        "idf": 1.8014
+        "indice": 3391,
+        "df": 212,
+        "idf": 1.7872
       },
       {
         "termino": "english",
-        "indice": 4882,
+        "indice": 4213,
         "df": 208,
         "idf": 1.8061
       },
       {
-        "termino": "system",
-        "indice": 13739,
-        "df": 206,
-        "idf": 1.8157
+        "termino": "learn",
+        "indice": 7267,
+        "df": 208,
+        "idf": 1.8061
       },
       {
-        "termino": "learn",
-        "indice": 8384,
-        "df": 205,
-        "idf": 1.8206
+        "termino": "strong",
+        "indice": 11706,
+        "df": 199,
+        "idf": 1.8502
       },
       {
         "termino": "ai",
-        "indice": 494,
+        "indice": 418,
         "df": 197,
         "idf": 1.8602
       },
       {
-        "termino": "acros",
-        "indice": 255,
+        "termino": "acro",
+        "indice": 226,
         "df": 196,
         "idf": 1.8653
       },
       {
         "termino": "platform",
-        "indice": 10729,
+        "indice": 9316,
         "df": 196,
         "idf": 1.8653
       },
       {
-        "termino": "strong",
-        "indice": 13527,
-        "df": 196,
-        "idf": 1.8653
+        "termino": "proc",
+        "indice": 9653,
+        "df": 195,
+        "idf": 1.8704
       },
       {
-        "termino": "skill",
-        "indice": 13053,
+        "termino": "environ",
+        "indice": 4320,
+        "df": 190,
+        "idf": 1.8962
+      },
+      {
+        "termino": "lead",
+        "indice": 7259,
         "df": 188,
         "idf": 1.9067
       },
       {
-        "termino": "support",
-        "indice": 13670,
+        "termino": "skill",
+        "indice": 11286,
+        "df": 188,
+        "idf": 1.9067
+      },
+      {
+        "termino": "part",
+        "indice": 8995,
         "df": 187,
         "idf": 1.912
       },
       {
-        "termino": "technical",
-        "indice": 13882,
+        "termino": "support",
+        "indice": 11834,
+        "df": 187,
+        "idf": 1.912
+      },
+      {
+        "termino": "technic",
+        "indice": 12027,
         "df": 187,
         "idf": 1.912
       },
       {
         "termino": "tool",
-        "indice": 14175,
+        "indice": 12292,
         "df": 187,
         "idf": 1.912
       },
       {
-        "termino": "environment",
-        "indice": 5006,
-        "df": 185,
-        "idf": 1.9227
+        "termino": "bas",
+        "indice": 1327,
+        "df": 186,
+        "idf": 1.9174
       },
       {
-        "termino": "development",
-        "indice": 4007,
-        "df": 178,
-        "idf": 1.9611
+        "termino": "model",
+        "indice": 8142,
+        "df": 176,
+        "idf": 1.9723
+      },
+      {
+        "termino": "product",
+        "indice": 9669,
+        "df": 176,
+        "idf": 1.9723
       },
       {
         "termino": "cloud",
-        "indice": 2631,
+        "indice": 2323,
         "df": 175,
         "idf": 1.978
       },
       {
-        "termino": "senior",
-        "indice": 12788,
+        "termino": "includ",
+        "indice": 6320,
+        "df": 174,
+        "idf": 1.9837
+      },
+      {
+        "termino": "perform",
+        "indice": 9129,
+        "df": 174,
+        "idf": 1.9837
+      },
+      {
+        "termino": "high",
+        "indice": 5965,
         "df": 173,
         "idf": 1.9894
       },
       {
-        "termino": "high",
-        "indice": 6905,
-        "df": 172,
-        "idf": 1.9952
-      },
-      {
-        "termino": "lead",
-        "indice": 8375,
-        "df": 172,
-        "idf": 1.9952
+        "termino": "senior",
+        "indice": 11052,
+        "df": 173,
+        "idf": 1.9894
       },
       {
         "termino": "hand",
-        "indice": 6741,
+        "indice": 5808,
         "df": 171,
         "idf": 2.001
-      },
-      {
-        "termino": "time",
-        "indice": 14119,
-        "df": 168,
-        "idf": 2.0186
-      },
-      {
-        "termino": "us",
-        "indice": 14688,
-        "df": 168,
-        "idf": 2.0186
-      },
-      {
-        "termino": "includ",
-        "indice": 7294,
-        "df": 167,
-        "idf": 2.0245
-      },
-      {
-        "termino": "decision",
-        "indice": 3711,
-        "df": 166,
-        "idf": 2.0305
-      },
-      {
-        "termino": "python",
-        "indice": 11508,
-        "df": 166,
-        "idf": 2.0305
-      },
-      {
-        "termino": "speak",
-        "indice": 13264,
-        "df": 164,
-        "idf": 2.0425
-      },
-      {
-        "termino": "understand",
-        "indice": 14556,
-        "df": 164,
-        "idf": 2.0425
-      },
-      {
-        "termino": "code",
-        "indice": 2661,
-        "df": 163,
-        "idf": 2.0486
-      },
-      {
-        "termino": "product",
-        "indice": 11175,
-        "df": 162,
-        "idf": 2.0547
-      },
-      {
-        "termino": "company",
-        "indice": 2794,
-        "df": 161,
-        "idf": 2.0609
       }
     ]
   },
   "vector_ejemplo": {
     "id": "getonboard-f95b63db0cac7b",
     "titulo": "Data Engineer Senior",
-    "dimensiones": 15693,
-    "componentes_no_cero": 164,
-    "densidad_pct": 1.05,
+    "dimensiones": 13686,
+    "componentes_no_cero": 160,
+    "densidad_pct": 1.17,
     "componentes": [
       [
-        "bebida",
-        0.1755
+        "beb",
+        0.1856
       ],
       [
         "extremo",
-        0.1523
+        0.161
       ],
       [
         "dato",
-        0.1456
+        0.1539
       ],
       [
         "apex",
-        0.1416
+        0.1497
       ],
       [
         "permitan",
-        0.1378
+        0.1456
       ],
       [
         "alimento",
-        0.134
-      ],
-      [
-        "procesamiento",
-        0.1288
-      ],
-      [
-        "integracion",
-        0.1211
+        0.1417
       ],
       [
         "nube",
-        0.1141
+        0.1206
       ],
       [
         "azure",
-        0.1138
-      ],
-      [
-        "eficiente",
-        0.1111
+        0.1203
       ],
       [
         "volumen",
-        0.1111
+        0.1175
       ],
       [
         "continua",
-        0.1091
+        0.1142
       ],
       [
-        "solucion",
-        0.107
+        "eficient",
+        0.1122
+      ],
+      [
+        "integr",
+        0.1108
       ],
       [
         "costo",
-        0.1039
+        0.1098
       ],
       [
         "buena",
-        0.1023
+        0.1082
       ],
       [
-        "crecimiento",
-        0.1018
+        "afect",
+        0.1066
       ],
       [
-        "afectar",
-        0.1008
+        "carg",
+        0.1066
+      ],
+      [
+        "descontrol",
+        0.1066
+      ],
+      [
+        "ejecutan",
+        0.1066
       ]
     ]
   },
@@ -378,9 +378,9 @@
     "ids": null,
     "lexico": {
       "documentos": 467,
-      "terminos": 15693,
-      "postings": 119430,
-      "longitud_promedio": 410.7,
+      "terminos": 13686,
+      "postings": 115806,
+      "longitud_promedio": 409.9,
       "modelo": "BM25 (k1=1.5, b=0.75)"
     },
     "ejemplo": {
@@ -430,5 +430,5 @@
       "uso": "búsqueda vectorial rápida"
     }
   ],
-  "generado": "2026-10-28T17:05:38"
+  "generado": "2026-11-30T17:31:20"
 }

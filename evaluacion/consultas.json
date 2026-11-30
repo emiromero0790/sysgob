@@ -12,5 +12,19 @@
   {"consulta": "modelos predictivos e inteligencia artificial", "criterios": {"tecnologias_alguna": ["machine learning", "tensorflow", "pytorch"]}},
   {"consulta": "residencia profesional en sistemas con esquema mixto casa y oficina", "criterios": {"nivel": ["practicante"], "modalidad": ["hibrido"]}},
   {"consulta": "remote backend engineer node", "criterios": {"tecnologias_todas": ["node.js"], "modalidad": ["remoto"], "area": ["backend", "fullstack"]}},
-  {"consulta": "administración de bases de datos relacionales", "criterios": {"tecnologias_alguna": ["postgresql", "mysql", "oracle", "sql server"], "area": ["datos"]}}
+  {"consulta": "administración de bases de datos relacionales", "criterios": {"tecnologias_alguna": ["postgresql", "mysql", "oracle", "sql server"], "area": ["datos"]}},
+  {"consulta": "ingeniero de datos con spark y pipelines ETL", "criterios": {"tecnologias_alguna": ["spark", "kafka"], "area": ["datos"]}},
+  {"consulta": "data engineer cloud pipelines", "criterios": {"area": ["datos"], "tecnologias_alguna": ["aws", "azure", "gcp", "spark"]}},
+  {"consulta": "desarrollador de interfaces con react y typescript", "criterios": {"tecnologias_todas": ["react"], "area": ["frontend", "fullstack"]}},
+  {"consulta": "aplicaciones para iphone en swift", "criterios": {"tecnologias_alguna": ["swift", "ios"], "area": ["movil"]}},
+  {"consulta": "contenedores y orquestación con kubernetes", "criterios": {"tecnologias_todas": ["kubernetes"], "area": ["devops"]}},
+  {"consulta": "infraestructura como código terraform", "criterios": {"tecnologias_todas": ["terraform"]}},
+  {"consulta": "visualización de datos y tableros de inteligencia de negocio", "criterios": {"tecnologias_alguna": ["power bi", "tableau"]}},
+  {"consulta": "automatización de pruebas con selenium", "criterios": {"area": ["qa"]}},
+  {"consulta": "ciberseguridad y respuesta a incidentes", "criterios": {"area": ["seguridad"]}},
+  {"consulta": "deep learning engineer pytorch", "criterios": {"tecnologias_alguna": ["pytorch", "tensorflow"]}},
+  {"consulta": "full stack developer javascript", "criterios": {"area": ["fullstack"]}},
+  {"consulta": "programación de sistemas embebidos en c++", "criterios": {"tecnologias_todas": ["c++"]}},
+  {"consulta": "senior data scientist", "criterios": {"area": ["datos"], "nivel": ["senior"], "tecnologias_alguna": ["machine learning", "python"]}},
+  {"consulta": "trabajo remoto en la nube con aws", "criterios": {"tecnologias_todas": ["aws"], "modalidad": ["remoto"]}}
 ]

@@ -8,6 +8,7 @@ PROCESADO = DATOS / "procesado"
 INDICES = DATOS / "indices"
 ANALISIS = DATOS / "analisis"
 EVALUACION = DATOS / "evaluacion"
+APRENDIZAJE = DATOS / "aprendizaje"
 
 BITACORA = CRUDO / "bitacora.jsonl"
 CSV_OFERTAS = PROCESADO / "ofertas.csv"
@@ -16,6 +17,13 @@ RESUMEN_PROCESO = PROCESADO / "resumen.json"
 ESTADISTICAS = ANALISIS / "estadisticas.json"
 RESULTADOS_EVALUACION = EVALUACION / "resultados.json"
 CONSULTAS_EVALUACION = BASE / "evaluacion" / "consultas.json"
+RESULTADOS_VERSIONES = EVALUACION / "versiones.json"
+HISTORIAL_EVALUACION = EVALUACION / "historial"
+CLASIFICACION = APRENDIZAJE / "clasificacion.json"
+PREDICCIONES = APRENDIZAJE / "predicciones.json"
+MODELO_CLASIFICADOR = APRENDIZAJE / "clasificador.joblib"
+AGRUPAMIENTO = APRENDIZAJE / "agrupamiento.json"
+EMBEDDINGS_DESCRIPCION = APRENDIZAJE / "embeddings_descripcion.npy"
 
 INDICE_LEXICO = INDICES / "lexico.json.gz"
 INDICE_VECTORES = INDICES / "vectores.npy"
@@ -78,7 +86,7 @@ UMBRAL_CASI_DUPLICADO = 0.9
 #   "lema"     -> lematización (recomendada: conserva palabras legibles)
 #   "derivada" -> derivación / stemming (raíces más agresivas)
 #   "palabra"  -> solo normalización (minúsculas y sin acentos)
-ESTRATEGIA_TOKENS = "lema"
+ESTRATEGIA_TOKENS = "derivada"
 QUITAR_NUMEROS = True
 MIN_LONGITUD_TOKEN = 2
 NGRAMAS = (2, 3)
@@ -100,6 +108,19 @@ LONGITUD_MAXIMA_MODELO = 256
 DIM_LSA = 200
 
 PESO_SEMANTICO = 0.6
+
+# --- Modelos preentrenados y aprendizaje automatico ----------------------
+# Cross-encoder multilingue que reordena los mejores candidatos del modo hibrido.
+MODELO_RERANKING = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+CANDIDATOS_RERANKING = 30
+# Peso del cross-encoder frente al puntaje hibrido al reordenar (1.0 = solo cross-encoder).
+PESO_RERANKING = 0.8
+# Clasificador de area: clases con menos ejemplos que este minimo no se entrenan.
+MIN_EJEMPLOS_CLASE = 8
+PLIEGUES_VALIDACION = 5
+# Agrupamiento: rango de k que se prueba con K-Means (se elige por silueta).
+RANGO_GRUPOS = (6, 14)
+SEMILLA = 0
 RESULTADOS_POR_PAGINA = 30
 CORTE_EVALUACION = 10
 

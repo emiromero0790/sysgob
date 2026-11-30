@@ -39,12 +39,33 @@ def paso_evaluar(args):
     evaluar()
 
 
+def paso_clasificar(args):
+    from aprendizaje.clasificacion import clasificar
+    clasificar()
+
+
+def paso_agrupar(args):
+    from aprendizaje.agrupamiento import agrupar
+    agrupar()
+
+
+def paso_aprender(args):
+    paso_clasificar(args)
+    paso_agrupar(args)
+
+
+def paso_versiones(args):
+    from evaluacion.versiones import evaluar_versiones
+    evaluar_versiones()
+
+
 def paso_buscar(args):
     from busqueda.motor import Motor
     respuesta = Motor().buscar(" ".join(args.consulta), args.modo, k=args.k)
     print(f"{respuesta['total']} resultados para \"{respuesta['consulta']}\" (modo {respuesta['modo']})")
     for posicion, r in enumerate(respuesta["resultados"], start=1):
-        print(f"{posicion:>2}. {r['relevancia']:>5}%  {r['titulo']}  |  {r['empresa']}  |  {r['modalidad']}  |  {r['fuente']}")
+        tema = f"  |  tema: {r['tema']['nombre']}" if r.get("tema") else ""
+        print(f"{posicion:>2}. {r['relevancia']:>5}%  {r['titulo']}  |  {r['empresa']}  |  {r['modalidad']}  |  {r['fuente']}{tema}")
 
 
 def paso_web(args):
@@ -58,7 +79,9 @@ def paso_construir(args):
     paso_procesar(args)
     paso_analizar(args)
     paso_indexar(args)
+    paso_aprender(args)
     paso_evaluar(args)
+    paso_versiones(args)
 
 
 def paso_todo(args):
@@ -81,12 +104,14 @@ def principal():
     p.set_defaults(funcion=paso_demo)
 
     for nombre, funcion in (("procesar", paso_procesar), ("analizar", paso_analizar), ("indexar", paso_indexar),
-                            ("evaluar", paso_evaluar), ("exportar", paso_exportar), ("construir", paso_construir)):
+                            ("evaluar", paso_evaluar), ("exportar", paso_exportar), ("construir", paso_construir),
+                            ("clasificar", paso_clasificar), ("agrupar", paso_agrupar), ("aprender", paso_aprender),
+                            ("versiones", paso_versiones)):
         comandos.add_parser(nombre).set_defaults(funcion=funcion)
 
     p = comandos.add_parser("buscar")
     p.add_argument("consulta", nargs="+")
-    p.add_argument("--modo", choices=["hibrido", "semantico", "lexico"], default="hibrido")
+    p.add_argument("--modo", choices=["rerank", "hibrido", "semantico", "lexico"], default="rerank")
     p.add_argument("-k", type=int, default=10)
     p.set_defaults(funcion=paso_buscar)
 

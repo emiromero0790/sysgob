@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SysJobs: buscador semántico de empleo y prácticas con recuperación de información, preprocesamiento de texto, voz y exportación multiformato.">
-  <title>SysJobs · Buscador semántico de empleo y prácticas</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%236d5dfc'/%3E%3Ccircle cx='9' cy='29' r='3.4' fill='white'/%3E%3Ccircle cx='20' cy='11' r='3.4' fill='white'/%3E%3Ccircle cx='31' cy='25' r='3.4' fill='white'/%3E%3Cpath d='M9 29 20 11 31 25' fill='none' stroke='%23ffffff' stroke-opacity='.75' stroke-width='2'/%3E%3C/svg%3E">
+  <meta name="description" content="SysJobs: buscador semántico de empleo y prácticas con procesamiento de lenguaje natural, aprendizaje automático y modelos preentrenados.">
+  <title>SysJobs · Buscador de empleo en sistemas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232f5bd3'/%3E%3Ccircle cx='18' cy='18' r='8' fill='none' stroke='white' stroke-width='3.4'/%3E%3Cpath d='m24 24 7 7' stroke='white' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
   <script>
     try {
       const tema = localStorage.getItem("sysjobs-tema");
@@ -14,63 +14,55 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
 </head>
 <body>
-  <svg class="degradados" aria-hidden="true" focusable="false" width="0" height="0">
-    <defs>
-      <linearGradient id="gradAnillo" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" style="stop-color:var(--acento)"/>
-        <stop offset="100%" style="stop-color:var(--acento-2)"/>
-      </linearGradient>
-    </defs>
-  </svg>
-
-  <div class="aurora" aria-hidden="true">
-    <span class="orbe orbe-a"></span>
-    <span class="orbe orbe-b"></span>
-    <span class="orbe orbe-c"></span>
-    <div class="rejilla-fondo"></div>
-  </div>
-
-  <aside class="riel" aria-label="Navegación principal">
+  <aside class="nav" aria-label="Navegación principal">
     <a class="marca" href="/" aria-label="SysJobs, inicio">
-      <span class="marca-icono">
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <circle cx="9" cy="29" r="3.6"/><circle cx="20" cy="11" r="3.6"/><circle cx="31" cy="25" r="3.6"/>
-          <path d="M9 29 20 11 31 25"/>
-        </svg>
+      <span class="marca-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>
       </span>
-      <span class="marca-texto"><b>SysJobs</b><small>Recuperación de Información</small></span>
+      <span class="marca-texto"><b>SysJobs</b><small>Recuperación de información</small></span>
     </a>
 
     <nav class="pestanas" aria-label="Secciones">
+      <p class="nav-grupo">Usar</p>
       <button type="button" data-vista="buscar" class="activa">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.4 4.4"/></svg>
         <span>Buscar</span><kbd>1</kbd>
       </button>
       <button type="button" data-vista="comparar">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="16" rx="2"/><rect x="13.5" y="4" width="7" height="16" rx="2"/><path d="M6.8 8.5h.9M16.8 8.5h.9"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="16" rx="1.5"/><rect x="15.5" y="4" width="5" height="16" rx="1.5"/></svg>
         <span>Comparar</span><kbd>2</kbd>
       </button>
-      <button type="button" data-vista="texto">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 10h9M5 15h12M5 20h7"/><path d="m17.5 14.5 3 3"/><circle cx="16" cy="13" r="2.4"/></svg>
-        <span>Texto</span><kbd>3</kbd>
+      <p class="nav-grupo">Analizar</p>
+      <button type="button" data-vista="modelos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.2"/><circle cx="6" cy="17" r="2.2"/><circle cx="18" cy="12" r="2.2"/><path d="M8.1 7.8 15.9 11M8.1 16.2l7.8-3.2"/></svg>
+        <span>Modelos IA</span><kbd>3</kbd>
       </button>
+      <button type="button" data-vista="evaluacion">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+        <span>Evaluación</span><kbd>4</kbd>
+      </button>
+      <button type="button" data-vista="texto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 11h9M5 16h12"/></svg>
+        <span>Texto</span><kbd>5</kbd>
+      </button>
+      <p class="nav-grupo">Proyecto</p>
       <button type="button" data-vista="datos">
         <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>
-        <span>Datos</span><kbd>4</kbd>
+        <span>Datos</span><kbd>6</kbd>
       </button>
       <button type="button" data-vista="corpus">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
-        <span>Corpus</span><kbd>5</kbd>
+        <span>Corpus</span><kbd>7</kbd>
       </button>
     </nav>
 
-    <div class="riel-pie">
-      <div class="estado-corpus" title="El API respondió correctamente"><i></i><span id="riel-estado">conectando</span></div>
-      <button type="button" class="alternar-tema boton-icono" aria-label="Cambiar entre tema claro y oscuro">
+    <div class="nav-pie">
+      <div class="estado-corpus"><i></i><span id="riel-estado">conectando…</span></div>
+      <button type="button" class="alternar-tema boton-icono" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">
         <svg class="icono-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg>
         <svg class="icono-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
       </button>
@@ -78,95 +70,34 @@
   </aside>
 
   <main>
-    <header class="barra-superior">
-      <div class="barra-titulo"><span class="punto-vivo"></span><span id="barra-titulo">Buscar</span></div>
-      <div class="barra-acciones">
-        <button type="button" id="boton-voz" class="boton-fantasma" title="Dictar una búsqueda o escuchar resultados">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
-          Dictado y lectura
-        </button>
-      </div>
-    </header>
-
+    <!-- BUSCAR -->
     <section id="vista-buscar" class="vista">
-      <div class="hero">
-        <div class="hero-texto">
-          <p class="kicker"><span class="pulso"></span> Buscador semántico · Ingeniería en Sistemas</p>
-          <h1>Encuentra el trabajo que <span class="degradado">encaja contigo</span>, no solo las palabras que escribiste.</h1>
-          <p class="bajada">SysJobs reúne vacantes y residencias de varios portales, limpia su texto, lo vectoriza y ordena por significado. También puedes dictar tu búsqueda y escuchar los resultados.</p>
-
+      <div class="busqueda">
+        <div class="busqueda-interior">
           <form id="formulario" class="buscador" role="search">
-            <span class="buscador-icono">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.4 4.4"/></svg>
-            </span>
-            <label class="oculto" for="consulta">Consulta</label>
-            <input id="consulta" name="q" type="search" autocomplete="off" placeholder="prácticas de desarrollo web con bases de datos, remoto…">
+            <svg class="buscador-icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.4 4.4"/></svg>
+            <label class="oculto" for="consulta">Describe el puesto que buscas</label>
+            <input id="consulta" name="q" type="search" autocomplete="off" placeholder="Describe el puesto: prácticas de desarrollo web con bases de datos, remoto…">
             <button type="button" id="micro" class="micro" title="Dictar consulta" aria-label="Dictar consulta por voz" aria-pressed="false">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
             </button>
-            <button type="submit" class="boton-primario">Buscar <span aria-hidden="true">↵</span></button>
+            <button type="submit" class="boton-primario">Buscar</button>
           </form>
+          <div class="busqueda-opciones">
+            <div class="segmentado" role="radiogroup" aria-label="Forma de ordenar los resultados" id="modos">
+              <button type="button" role="radio" data-modo="rerank" aria-checked="true" title="Híbrido reordenado con un modelo de lenguaje preentrenado (cross-encoder)">IA</button>
+              <button type="button" role="radio" data-modo="hibrido" aria-checked="false" title="BM25 + embeddings">Híbrido</button>
+              <button type="button" role="radio" data-modo="semantico" aria-checked="false" title="Similitud coseno entre embeddings">Significado</button>
+              <button type="button" role="radio" data-modo="lexico" aria-checked="false" title="BM25 sobre el índice invertido">Palabras</button>
+            </div>
+            <div class="ejemplos" aria-label="Consultas de ejemplo">
+              <button type="button" data-ejemplo="programador de servicios web y APIs">servicios web y APIs</button>
+              <button type="button" data-ejemplo="trabajo desde casa creando apps para celular">apps móviles desde casa</button>
+              <button type="button" data-ejemplo="residencia profesional en análisis de datos">residencia en datos</button>
+              <button type="button" data-ejemplo="contenedores y orquestación con kubernetes">kubernetes</button>
+            </div>
+          </div>
           <p id="voz-estado" class="voz-estado" role="status"></p>
-
-          <div class="modos" role="radiogroup" aria-label="Forma de ordenar">
-            <span class="modos-titulo">Ordenar por</span>
-            <button type="button" role="radio" data-modo="hibrido" aria-checked="true"><i class="punto-modo hib"></i>Híbrido</button>
-            <button type="button" role="radio" data-modo="semantico" aria-checked="false"><i class="punto-modo sem"></i>Significado</button>
-            <button type="button" role="radio" data-modo="lexico" aria-checked="false"><i class="punto-modo lex"></i>Palabras exactas</button>
-          </div>
-
-          <div class="ejemplos">
-            <span>Prueba con</span>
-            <button type="button" data-ejemplo="programador de servicios web y APIs">programador de servicios web y APIs</button>
-            <button type="button" data-ejemplo="trabajo desde casa creando apps para celular">apps móviles desde casa</button>
-            <button type="button" data-ejemplo="residencia profesional en análisis de datos">residencia en análisis de datos</button>
-          </div>
-        </div>
-
-        <div class="hero-visual" aria-hidden="true">
-          <div class="panel-mapa">
-            <div class="panel-mapa-cabeza"><span>espacio vectorial</span><span class="chip-vivo">consulta + vecinos</span></div>
-            <svg viewBox="0 0 440 330" class="mapa">
-              <defs>
-                <radialGradient id="haloConsulta" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#7c5cff" stop-opacity=".55"/>
-                  <stop offset="100%" stop-color="#7c5cff" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="trazoMapa" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#00d4ff"/><stop offset="100%" stop-color="#8b5cf6"/>
-                </linearGradient>
-              </defs>
-              <g class="mapa-rejilla">
-                <path d="M0 55h440M0 110h440M0 165h440M0 220h440M0 275h440"/>
-                <path d="M55 0v330M110 0v330M165 0v330M220 0v330M275 0v330M330 0v330M385 0v330"/>
-              </g>
-              <g class="mapa-lineas">
-                <path d="M230 170 110 82M230 170 348 96M230 170 98 250M230 170 352 236M230 170 276 60M230 170 190 292"/>
-              </g>
-              <g class="nodos">
-                <circle cx="110" cy="82" r="7"/><circle cx="348" cy="96" r="5"/><circle cx="98" cy="250" r="6"/>
-                <circle cx="352" cy="236" r="7"/><circle cx="276" cy="60" r="4"/><circle cx="190" cy="292" r="5"/>
-                <circle cx="58" cy="150" r="4"/><circle cx="390" cy="160" r="4"/>
-              </g>
-              <circle cx="230" cy="170" r="52" fill="url(#haloConsulta)"/>
-              <circle cx="230" cy="170" r="15" class="nodo-consulta"/>
-              <circle cx="230" cy="170" r="27" class="anillo-consulta"/>
-              <text x="230" y="134" text-anchor="middle" class="rotulo-consulta">tu consulta</text>
-              <g class="rotulos">
-                <text x="100" y="66">datos</text><text x="326" y="82">móvil</text>
-                <text x="74" y="272">frontend</text><text x="330" y="258">backend</text>
-              </g>
-              <g class="etiquetas-mapa">
-                <rect x="252" y="176" width="94" height="25" rx="12"/><text x="299" y="192" text-anchor="middle">python · sql</text>
-                <rect x="92" y="190" width="92" height="25" rx="12"/><text x="138" y="206" text-anchor="middle">react · css</text>
-              </g>
-            </svg>
-          </div>
-          <div class="hero-cifras" id="hero-cifras">
-            <div><b data-cifra="ofertas">—</b><span>ofertas</span></div>
-            <div><b data-cifra="lemas">—</b><span>lemas</span></div>
-            <div><b data-cifra="dimensiones">—</b><span>dimensiones</span></div>
-          </div>
         </div>
       </div>
 
@@ -174,98 +105,119 @@
         <aside class="filtros" id="panel-filtros" aria-label="Filtros">
           <div class="filtros-cabeza">
             <h2>Filtros</h2>
-            <div class="filtros-cabeza-acciones">
-              <button type="button" id="limpiar" class="enlace" hidden>Limpiar todo</button>
-              <button type="button" id="cerrar-filtros" class="boton-icono solo-movil" aria-label="Cerrar filtros">✕</button>
-            </div>
+            <button type="button" id="limpiar" class="enlace" hidden>Limpiar</button>
+            <button type="button" id="cerrar-filtros" class="boton-icono solo-movil" aria-label="Cerrar filtros">✕</button>
           </div>
           <div id="grupos-filtro"></div>
         </aside>
 
         <div class="listado">
           <div class="listado-cabeza">
-            <div class="listado-estado">
-              <p id="estado" class="estado" aria-live="polite">Cargando corpus…</p>
-              <div id="chips-activos" class="chips-activos"></div>
-            </div>
+            <p id="estado" class="estado" aria-live="polite">Cargando corpus…</p>
             <div class="listado-acciones">
-              <button type="button" id="escuchar-resumen" class="boton-fantasma">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg>
+              <button type="button" id="mostrar-filtros" class="boton-secundario solo-movil">Filtros</button>
+              <button type="button" id="escuchar-resumen" class="boton-secundario" title="Escuchar un resumen de los resultados">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5"/></svg>
                 Escuchar
               </button>
-              <button type="button" id="mostrar-filtros" class="boton-fantasma solo-movil">Filtros</button>
             </div>
           </div>
-          <div id="resultados"></div>
+          <div id="chips-activos" class="chips-activos"></div>
+          <div id="resultados" class="resultados"></div>
         </div>
       </div>
     </section>
 
+    <!-- COMPARAR -->
     <section id="vista-comparar" class="vista" hidden>
-      <div class="encabezado-vista">
-        <p class="kicker">Dos formas de mirar la misma consulta</p>
-        <h1>Palabras exactas vs. significado</h1>
-        <p class="bajada">A la izquierda, BM25 sobre el índice invertido. A la derecha, similitud coseno entre embeddings. Las ofertas marcadas solo aparecen en uno de los dos rankings.</p>
-        <form id="formulario-comparar" class="buscador compacto" role="search">
-          <span class="buscador-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.4 4.4"/></svg></span>
-          <label class="oculto" for="consulta-comparar">Consulta a comparar</label>
-          <input id="consulta-comparar" type="search" autocomplete="off" placeholder="ingeniero de APIs">
-          <button type="submit" class="boton-primario">Comparar</button>
-        </form>
-      </div>
+      <header class="cabecera-vista">
+        <div>
+          <h1>Comparar estrategias</h1>
+          <p>La misma consulta ordenada por palabras exactas (BM25), por significado (embeddings) y por el modo final con re-ranqueo.</p>
+        </div>
+      </header>
+      <form id="formulario-comparar" class="buscador compacto" role="search">
+        <svg class="buscador-icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.4 4.4"/></svg>
+        <label class="oculto" for="consulta-comparar">Consulta a comparar</label>
+        <input id="consulta-comparar" type="search" autocomplete="off" placeholder="ingeniero de APIs">
+        <button type="submit" class="boton-primario">Comparar</button>
+      </form>
       <p id="estado-comparar" class="estado" aria-live="polite"></p>
       <div class="duelo" id="duelo"></div>
     </section>
 
-    <section id="vista-texto" class="vista" hidden>
-      <div class="encabezado-vista">
-        <p class="kicker">Laboratorio de texto</p>
-        <h1>Del HTML crudo a un vector de números</h1>
-        <p class="bajada">Limpieza, normalización, tokenización, palabras vacías, lematización, derivación, n-gramas y frecuencia. Todo lo que ocurre antes de que una oferta pueda buscarse.</p>
-        <div class="encabezado-acciones">
-          <button type="button" id="escuchar-texto" class="boton-fantasma">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg>
-            Escuchar resumen
-          </button>
+    <!-- MODELOS IA -->
+    <section id="vista-modelos" class="vista" hidden>
+      <header class="cabecera-vista">
+        <div>
+          <h1>Modelos de aprendizaje automático</h1>
+          <p>Clasificación supervisada del área, agrupamiento en temas y modelos de lenguaje preentrenados integrados al buscador.</p>
         </div>
-      </div>
+      </header>
+      <div id="modelos-contenido"></div>
+    </section>
+
+    <!-- EVALUACIÓN -->
+    <section id="vista-evaluacion" class="vista" hidden>
+      <header class="cabecera-vista">
+        <div>
+          <h1>Evaluación y evolución</h1>
+          <p>Qué técnica de procesamiento de texto mejoró o empeoró la búsqueda, medido con las mismas consultas y los mismos juicios de relevancia.</p>
+        </div>
+      </header>
+      <div id="evaluacion-contenido"></div>
+    </section>
+
+    <!-- TEXTO -->
+    <section id="vista-texto" class="vista" hidden>
+      <header class="cabecera-vista">
+        <div>
+          <h1>Laboratorio de texto</h1>
+          <p>Limpieza, normalización, tokenización, palabras vacías, lematización, derivación y n-gramas: lo que ocurre antes de indexar.</p>
+        </div>
+        <button type="button" id="escuchar-texto" class="boton-secundario">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5"/></svg>
+          Escuchar resumen
+        </button>
+      </header>
       <div id="texto-contenido"></div>
     </section>
 
+    <!-- DATOS -->
     <section id="vista-datos" class="vista" hidden>
-      <div class="encabezado-vista">
-        <p class="kicker">Datos abiertos del proyecto</p>
-        <h1>Un corpus, muchos formatos</h1>
-        <p class="bajada">El mismo conjunto de ofertas vive en CSV, JSON, JSONL, SQLite y documentos para MongoDB. Aquí puedes revisar tamaños, esquemas, descargar archivos y regenerar las exportaciones.</p>
-        <div class="encabezado-acciones">
-          <button type="button" id="regenerar" class="boton-primario">Regenerar exportaciones</button>
+      <header class="cabecera-vista">
+        <div>
+          <h1>Datos y exportación</h1>
+          <p>El mismo corpus en CSV, JSON, JSONL, SQLite y documentos para MongoDB.</p>
         </div>
-      </div>
+        <button type="button" id="regenerar" class="boton-secundario">Regenerar exportaciones</button>
+      </header>
       <div id="datos-contenido"></div>
     </section>
 
+    <!-- CORPUS -->
     <section id="vista-corpus" class="vista" hidden>
-      <div class="encabezado-vista">
-        <p class="kicker">Radiografía del corpus</p>
-        <h1>De dónde salen los resultados</h1>
-        <p class="bajada">Volumen acopiado, tecnologías más pedidas, índices guardados en disco y qué tan bien ordena cada estrategia.</p>
-        <div class="encabezado-acciones">
-          <button type="button" id="escuchar-corpus" class="boton-fantasma">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg>
-            Escuchar resumen
-          </button>
+      <header class="cabecera-vista">
+        <div>
+          <h1>Corpus e índices</h1>
+          <p>Volumen acopiado, distribución de las ofertas e índices guardados en disco.</p>
         </div>
-      </div>
+        <button type="button" id="escuchar-corpus" class="boton-secundario">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.5a4 4 0 0 1 0 5"/></svg>
+          Escuchar resumen
+        </button>
+      </header>
       <div id="corpus"></div>
     </section>
   </main>
 
   <button type="button" id="velo-filtros" class="velo-filtros" tabindex="-1" aria-label="Cerrar filtros"></button>
 
-  <dialog id="detalle" aria-labelledby="detalle-titulo">
+  <dialog id="detalle" class="cajon" aria-labelledby="detalle-titulo">
     <div id="detalle-contenido"></div>
   </dialog>
 
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
   <div id="toasts" class="toasts" aria-live="polite" aria-atomic="true"></div>
 
   <script src="{{ url_for('static', filename='app.js') }}"></script>
