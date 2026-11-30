@@ -8,7 +8,8 @@ from procesamiento.limpieza import tokenizar
 
 
 class IndiceLexico:
-    def __init__(self):
+    def __init__(self, estrategia=None):
+        self.estrategia = estrategia
         self.ids = []
         self.longitudes = []
         self.promedio = 0.0
@@ -20,7 +21,7 @@ class IndiceLexico:
         postings = defaultdict(list)
         self.longitudes = []
         for posicion, texto in enumerate(textos):
-            tokens = tokenizar(texto)
+            tokens = tokenizar(texto, self.estrategia)
             self.longitudes.append(len(tokens))
             for termino, frecuencia in Counter(tokens).items():
                 postings[termino].append([posicion, frecuencia])
@@ -63,7 +64,7 @@ class IndiceLexico:
     def buscar(self, consulta, permitidos=None):
         k1, b = config.BM25_K1, config.BM25_B
         puntajes = defaultdict(float)
-        for termino in set(tokenizar(consulta)):
+        for termino in set(tokenizar(consulta, self.estrategia)):
             idf = self.idf.get(termino)
             if idf is None:
                 continue

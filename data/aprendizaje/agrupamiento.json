@@ -1,0 +1,4510 @@
+{
+ "k": 9,
+ "criterio": "Coeficiente de silueta (distancia coseno) con K-Means sobre embeddings del perfil",
+ "nota": "La silueta se mide en el espacio de cada representación; NMI y ARI contra el área (reglas) sí son comparables entre configuraciones.",
+ "curva_silueta": [
+  {
+   "k": 6,
+   "silueta": 0.1247
+  },
+  {
+   "k": 7,
+   "silueta": 0.1323
+  },
+  {
+   "k": 8,
+   "silueta": 0.1413
+  },
+  {
+   "k": 9,
+   "silueta": 0.1491
+  },
+  {
+   "k": 10,
+   "silueta": 0.1312
+  },
+  {
+   "k": 11,
+   "silueta": 0.119
+  },
+  {
+   "k": 12,
+   "silueta": 0.1271
+  },
+  {
+   "k": 13,
+   "silueta": 0.1372
+  },
+  {
+   "k": 14,
+   "silueta": 0.1339
+  }
+ ],
+ "comparacion": [
+  {
+   "algoritmo": "K-Means",
+   "representacion": "Embeddings del texto completo",
+   "k": 9,
+   "elegido": false,
+   "silueta": 0.0788,
+   "davies_bouldin": 3.2107,
+   "calinski_harabasz": 14.4,
+   "nmi_area": 0.1314,
+   "ari_area": 0.0544
+  },
+  {
+   "algoritmo": "K-Means",
+   "representacion": "Embeddings del perfil (título + tecnologías)",
+   "k": 9,
+   "elegido": true,
+   "silueta": 0.1491,
+   "davies_bouldin": 2.6602,
+   "calinski_harabasz": 20.5,
+   "nmi_area": 0.3664,
+   "ari_area": 0.2497
+  },
+  {
+   "algoritmo": "K-Means",
+   "representacion": "TF-IDF + LSA (100 dim.)",
+   "k": 9,
+   "elegido": false,
+   "silueta": 0.1516,
+   "davies_bouldin": 3.1372,
+   "calinski_harabasz": 22.5,
+   "nmi_area": 0.1325,
+   "ari_area": 0.0317
+  },
+  {
+   "algoritmo": "Aglomerativo (Ward)",
+   "representacion": "Embeddings del perfil (título + tecnologías)",
+   "k": 9,
+   "elegido": false,
+   "silueta": 0.112,
+   "davies_bouldin": 3.1163,
+   "calinski_harabasz": 17.6,
+   "nmi_area": 0.3294,
+   "ari_area": 0.2176
+  }
+ ],
+ "grupos": [
+  {
+   "id": 1,
+   "nombre": "sql · data · python",
+   "terminos": [
+    "sql",
+    "data",
+    "python",
+    "azure",
+    "spark",
+    "aws"
+   ],
+   "tamano": 91,
+   "areas": [
+    {
+     "area": "datos",
+     "n": 73
+    },
+    {
+     "area": "otra",
+     "n": 8
+    },
+    {
+     "area": "qa",
+     "n": 6
+    }
+   ],
+   "tecnologias": [
+    {
+     "tecnologia": "sql",
+     "n": 77
+    },
+    {
+     "tecnologia": "python",
+     "n": 61
+    },
+    {
+     "tecnologia": "scrum",
+     "n": 27
+    },
+    {
+     "tecnologia": "aws",
+     "n": 26
+    },
+    {
+     "tecnologia": "azure",
+     "n": 25
+    },
+    {
+     "tecnologia": "spark",
+     "n": 22
+    }
+   ],
+   "idiomas": {
+    "es": 47,
+    "en": 34,
+    "de": 6,
+    "fr": 4
+   },
+   "representativas": [
+    {
+     "id": "getonboard-3c59cab15d2800",
+     "titulo": "Data Engineer"
+    },
+    {
+     "id": "arbeitnow-c4d96874567882",
+     "titulo": "Data analytics engineer"
+    },
+    {
+     "id": "getonboard-851acd3c5698ab",
+     "titulo": "Senior Data Engineer (Databricks)"
+    },
+    {
+     "id": "getonboard-fa3c01932dc522",
+     "titulo": "Data Scientist"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "nombre": "python · software · c++",
+   "terminos": [
+    "python",
+    "software",
+    "c++",
+    "typescript",
+    "ci/cd",
+    "docker"
+   ],
+   "tamano": 75,
+   "areas": [
+    {
+     "area": "desarrollo general",
+     "n": 26
+    },
+    {
+     "area": "datos",
+     "n": 12
+    },
+    {
+     "area": "backend",
+     "n": 11
+    }
+   ],
+   "tecnologias": [
+    {
+     "tecnologia": "python",
+     "n": 65
+    },
+    {
+     "tecnologia": "ci/cd",
+     "n": 26
+    },
+    {
+     "tecnologia": "aws",
+     "n": 23
+    },
+    {
+     "tecnologia": "typescript",
+     "n": 22
+    },
+    {
+     "tecnologia": "docker",
+     "n": 21
+    },
+    {
+     "tecnologia": "c++",
+     "n": 21
+    }
+   ],
+   "idiomas": {
+    "es": 11,
+    "de": 2,
+    "en": 61,
+    "fr": 1
+   },
+   "representativas": [
+    {
+     "id": "arbeitnow-9e1de09253ac3b",
+     "titulo": "Senior Software Engineer - AI Platform"
+    },
+    {
+     "id": "arbeitnow-d8d6e0db6b732c",
+     "titulo": "Senior Platform Engineer (m/f/d)"
+    },
+    {
+     "id": "arbeitnow-b2e7de99af3afc",
+     "titulo": "(Senior) Software Engineer"
+    },
+    {
+     "id": "arbeitnow-92707b9448f3a5",
+     "titulo": "Staff Software Engineer"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "nombre": "manager · busines · salesforce",
+   "terminos": [
+    "manager",
+    "busines",
+    "salesforce",
+    "scrum",
+    "product",
+    "consultant"
+   ],
+   "tamano": 66,
+   "areas": [
+    {
+     "area": "otra",
+     "n": 32
+    },
+    {
+     "area": "datos",
+     "n": 12
+    },
+    {
+     "area": "qa",
+     "n": 7
+    }
+   ],
+   "tecnologias": [
+    {
+     "tecnologia": "scrum",
+     "n": 11
+    },
+    {
+     "tecnologia": "salesforce",
+     "n": 6
+    },
+    {
+     "tecnologia": "aws",
+     "n": 5
+    },
+    {
+     "tecnologia": "git",
+     "n": 4
+    },
+    {
+     "tecnologia": "android",
+     "n": 3
+    },
+    {
+     "tecnologia": "sap",
+     "n": 3
+    }
+   ],
+   "idiomas": {
+    "en": 23,
+    "fr": 7,
+    "de": 25,
+    "es": 11
+   },
+   "representativas": [
+    {
+     "id": "arbeitnow-2a015c2c2ad153",
+     "titulo": "Product Manager*in (m/w/d)"
+    },
+    {
+     "id": "arbeitnow-54ad30acbf898d",
+     "titulo": "AI Enablement Consultant (m/w/d)"
+    },
+    {
+     "id": "arbeitnow-5db5919bd6b21c",
+     "titulo": "(Junior) Business Development Manager (m/w/d)"
+    },
+    {
+     "id": "arbeitnow-c16291b2b1fa50",
+     "titulo": "Product Manager, Healthcare (H/F)"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "nombre": "machine · learn · python",
+   "terminos": [
+    "machine",
+    "learn",
+    "python",
+    "pytorch",
+    "azure",
+    "aws"
+   ],
+   "tamano": 57,
+   "areas": [
+    {
+     "area": "datos",
+     "n": 43
+    },
+    {
+     "area": "desarrollo general",
+     "n": 8
+    },
+    {
+     "area": "fullstack",
+     "n": 3
+    }
+   ],
+   "tecnologias": [
+    {
+     "tecnologia": "machine learning",
+     "n": 47
+    },
+    {
+     "tecnologia": "python",
+     "n": 31
+    },
+    {
+     "tecnologia": "pytorch",
+     "n": 13
+    },
+    {
+     "tecnologia": "azure",
+     "n": 13
+    },
+    {
+     "tecnologia": "aws",
+     "n": 12
+    },
+    {
+     "tecnologia": "gcp",
+     "n": 9
+    }
+   ],
+   "idiomas": {
+    "es": 19,
+    "en": 37,
+    "de": 1
+   },
+   "representativas": [
+    {
+     "id": "getonboard-4d58ed3bf95f79",
+     "titulo": "Senior AI Research Engineer"
+    },
+    {
+     "id": "arbeitnow-f811acca1a2aeb",
+     "titulo": "Senior AI/ML Engineer"
+    },
+    {
+     "id": "getonboard-75333333e86c7d",
+     "titulo": "AI Engineer"
+    },
+    {
+     "id": "getonboard-853b2ea0450862",
+     "titulo": "AI Engineer IA Generativa"
+    }
+   ]
+  },
+  {
+   "id": 0,
+   "nombre": "manager · electrical · mechanical",
+   "terminos": [
+    "manager",
+    "electrical",
+    "mechanical",
+    "design",
+    "react",
+    "field"
+   ],
+   "tamano": 50,
+   "areas": [
+    {
+     "area": "desarrollo general",
+     "n": 31
+    },
+    {
+     "area": "otra",
+     "n": 10
+    },
+    {
+     "area": "datos",
+     "n": 3
+    }
+   ],
+   "tecnologias": [
+    {
+     "tecnologia": "linux",
+     "n": 4
+    },
+    {
+     "tecnologia": "react",
+     "n": 4
+    },
+    {
+     "tecnologia": "scrum",
+     "n": 4
+    },
+    {
+     "tecnologia": "c++",
+     "n": 3
+    },
+    {
+     "tecnologia": "redes",
+     "n": 3
+    },
+    {
+     "tecnologia": "aws",
+     "n": 2
+    }
+   ],
+   "idiomas": {
+    "en": 35,
+    "de": 8,
+    "fr": 3,
+    "es": 4
+   },
+   "representativas": [
+    {
+     "id": "arbeitnow-75a423eac6cb1d",
+     "titulo": "Senior Embedded Development Engineer"
+    },
+    {
+     "id": "arbeitnow-abf2b43d2c5d5c",
+     "titulo": "Engineering Technician"
+    },
+    {
+     "id": "arbeitnow-b432a4433af35a",
+     "titulo": "Senior Field Product Engineer"
+    },
+    {
+     "id": "arbeitnow-e7c7e2570cb1c3",
+     "titulo": "Electronics Engineer"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "nombre": "ci/cd · terraform · aws",
+   "terminos": [
+    "ci/cd",
+    "terraform",
+    "aws",
+    "kubernetes",
+    "azure",
+    "redes"
+   ],
+   "tamano": 49,
+   "areas": [
+    {
+     "area": "devops",
+     "n": 27
+    },
+    {
+     "area": "desarrollo general",
+     "n": 8
+    },
+    {
+     "area": "datos",
+     "n": 7
+    }
+   ],
+   "tecnologias": [
+    {
+     "tecnologia": "ci/cd",
+     "n": 32
+    },
+    {
+     "tecnologia": "aws",
+     "n": 25
+    },
+    {
+     "tecnologia": "terraform",
+     "n": 25
+    },
+    {
+     "tecnologia": "kubernetes",
+     "n": 19
+    },
+    {
+     "tecnologia": "azure",
+     "n": 18
+    },
+    {
+     "tecnologia": "redes",
+     "n": 18
+    }
+   ],
+   "idiomas": {
+    "es": 22,
+    "en": 21,
+    "de": 6
+   },
+   "representativas": [
+    {
+     "id": "arbeitnow-33bbc1bcd7b48c",
+     "titulo": "Platform Engineer, SDO"
+    },
+    {
+     "id": "getonboard-29b3d5c522de48",
+     "titulo": "Cloud DevOps Engineer AWS"
+    },
+    {
+     "id": "arbeitnow-01b5d3e8c2fbb4",
+     "titulo": "DevOps Engineer (x/f/m)"
+    },
+    {
+     "id": "getonboard-c7a2817fdbd589",
+     "titulo": "DevSecOps Engineer Senior"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "nombre": "redes · security · seguridad",
+   "terminos": [
+    "redes",
+    "security",
+    "seguridad",
+    "ciberseguridad",
+    "scrum",
+    "linux"
+   ],
+   "tamano": 33,
+   "areas": [
+    {
+     "area": "seguridad",
+     "n": 18
+    },
+    {
+     "area": "devops",
+     "n": 4
+    },
+    {
+     "area": "otra",
+     "n": 4
+    }
+   ],
+   "tecnologias": [
+    {
+     "tecnologia": "redes",
+     "n": 13
+    },
+    {
+     "tecnologia": "scrum",
+     "n": 7
+    },
+    {
+     "tecnologia": "aws",
+     "n": 6
+    },
+    {
+     "tecnologia": "ci/cd",
+     "n": 5
+    },
+    {
+     "tecnologia": "linux",
+     "n": 5
+    },
+    {
+     "tecnologia": "azure",
+     "n": 4
+    }
+   ],
+   "idiomas": {
+    "es": 18,
+    "en": 13,
+    "de": 2
+   },
+   "representativas": [
+    {
+     "id": "getonboard-3b1b86688b418c",
+     "titulo": "Especialista de Seguridad Informática"
+    },
+    {
+     "id": "getonboard-e0a4a1d312ce0b",
+     "titulo": "Ingeniero de Ciberseguridad"
+    },
+    {
+     "id": "getonboard-5f81b980178d4e",
+     "titulo": "Administrador de TI y Ciberseguridad"
+    },
+    {
+     "id": "getonboard-e2ae117cd705a7",
+     "titulo": "Arquitecto de Ciberseguridad"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "nombre": "react · javascript · node.js",
+   "terminos": [
+    "react",
+    "javascript",
+    "node.js",
+    "html",
+    "git",
+    "typescript"
+   ],
+   "tamano": 32,
+   "areas": [
+    {
+     "area": "fullstack",
+     "n": 15
+    },
+    {
+     "area": "frontend",
+     "n": 5
+    },
+    {
+     "area": "movil",
+     "n": 5
+    }
+   ],
+   "tecnologias": [
+    {
+     "tecnologia": "javascript",
+     "n": 22
+    },
+    {
+     "tecnologia": "react",
+     "n": 18
+    },
+    {
+     "tecnologia": "git",
+     "n": 16
+    },
+    {
+     "tecnologia": "scrum",
+     "n": 15
+    },
+    {
+     "tecnologia": "typescript",
+     "n": 13
+    },
+    {
+     "tecnologia": "html",
+     "n": 11
+    }
+   ],
+   "idiomas": {
+    "en": 11,
+    "de": 7,
+    "es": 12,
+    "fr": 2
+   },
+   "representativas": [
+    {
+     "id": "arbeitnow-f381c998ebbfbd",
+     "titulo": "Full Stack Developer (node.js)"
+    },
+    {
+     "id": "arbeitnow-b78676acb52c2b",
+     "titulo": "Web Developer"
+    },
+    {
+     "id": "arbeitnow-908d67c1b03d22",
+     "titulo": "Senior Fullstack Engineer"
+    },
+    {
+     "id": "getonboard-20624c8dd5d928",
+     "titulo": "Software Engineer Full-Stack Developer (Mobile)"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "nombre": "ios · swift · android",
+   "terminos": [
+    "ios",
+    "swift",
+    "android",
+    "kotlin",
+    "ci/cd",
+    "git"
+   ],
+   "tamano": 14,
+   "areas": [
+    {
+     "area": "movil",
+     "n": 14
+    }
+   ],
+   "tecnologias": [
+    {
+     "tecnologia": "ios",
+     "n": 11
+    },
+    {
+     "tecnologia": "ci/cd",
+     "n": 10
+    },
+    {
+     "tecnologia": "swift",
+     "n": 9
+    },
+    {
+     "tecnologia": "android",
+     "n": 8
+    },
+    {
+     "tecnologia": "git",
+     "n": 8
+    },
+    {
+     "tecnologia": "kotlin",
+     "n": 6
+    }
+   ],
+   "idiomas": {
+    "en": 7,
+    "es": 7
+   },
+   "representativas": [
+    {
+     "id": "arbeitnow-c8d335c0d45fb4",
+     "titulo": "Senior iOS Developer, London, Contractor"
+    },
+    {
+     "id": "arbeitnow-3d405872045470",
+     "titulo": "Senior iOS Engineer"
+    },
+    {
+     "id": "getonboard-4b8ecc4974e5c0",
+     "titulo": "Desarrollador(a) iOS Senior"
+    },
+    {
+     "id": "getonboard-0481e784772a2b",
+     "titulo": "Desarrollador iOS Semi Senior"
+    }
+   ]
+  }
+ ],
+ "puntos": [
+  {
+   "id": "getonboard-f95b63db0cac7b",
+   "x": 0.7322,
+   "y": 0.4772,
+   "grupo": 7,
+   "titulo": "Data Engineer Senior",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-ec3b55770fc7de",
+   "x": 0.777,
+   "y": 0.7155,
+   "grupo": 2,
+   "titulo": "Semi Senior Java Developer / ETL",
+   "area": "backend"
+  },
+  {
+   "id": "getonboard-c9de61dfd697dd",
+   "x": 0.9737,
+   "y": 0.5819,
+   "grupo": 7,
+   "titulo": "QA Automation Engineer",
+   "area": "qa"
+  },
+  {
+   "id": "getonboard-a956634c778967",
+   "x": 0.5199,
+   "y": 0.5061,
+   "grupo": 2,
+   "titulo": "Administrador/a de Infraestructura Linux",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-9578f01fb49695",
+   "x": 0.9811,
+   "y": 0.497,
+   "grupo": 1,
+   "titulo": "Analista QA Funcional / Automatizador",
+   "area": "qa"
+  },
+  {
+   "id": "getonboard-8facfba9006a65",
+   "x": 0.6184,
+   "y": 0.7611,
+   "grupo": 5,
+   "titulo": "Especialista Senior en Seguridad de Infraestructura",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-8b3dfea5c4aab9",
+   "x": 0.7044,
+   "y": 0.5714,
+   "grupo": 7,
+   "titulo": "Analista Middleware Semi Senior (Oracle)",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-7dc8ef6ef73307",
+   "x": 0.6599,
+   "y": 0.562,
+   "grupo": 7,
+   "titulo": "Ingeniero DevOps Semi Senior",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-7080f790317fad",
+   "x": 0.8156,
+   "y": 0.3484,
+   "grupo": 1,
+   "titulo": "Data Engineer – Databricks",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-665a8afee36629",
+   "x": 0.6042,
+   "y": 0.5612,
+   "grupo": 7,
+   "titulo": "DevOps Engineer (GCP)",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-45dc0ea0d45aab",
+   "x": 0.5606,
+   "y": 0.6718,
+   "grupo": 7,
+   "titulo": "Líder de Infraestructura & Operaciones (Linux / CDN)",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-2403bca9ab5305",
+   "x": 0.1598,
+   "y": 0.7853,
+   "grupo": 4,
+   "titulo": "QA Analyst",
+   "area": "qa"
+  },
+  {
+   "id": "getonboard-15eb4426787cb8",
+   "x": 0.4845,
+   "y": 0.2907,
+   "grupo": 8,
+   "titulo": "Full-Stack GenAI Developer",
+   "area": "fullstack"
+  },
+  {
+   "id": "arbeitnow-fe4bb9333fb188",
+   "x": 0.7316,
+   "y": 0.2984,
+   "grupo": 1,
+   "titulo": "Data Engineering Intern",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-fdeda9db18a028",
+   "x": 0.7115,
+   "y": 0.4822,
+   "grupo": 4,
+   "titulo": "Une Experte ou un Expert Métier DataSpaceLab – Santé & industrie du futur - DVE – CDD 22 mois",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-fd0a686657a3ef",
+   "x": 0.3776,
+   "y": 0.6392,
+   "grupo": 0,
+   "titulo": "Electrical Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-fb7a4d711dedb4",
+   "x": 0.543,
+   "y": 0.4221,
+   "grupo": 2,
+   "titulo": "Platform / Automation Engineer (m/w/d) - Elasticsearch & Ansible // TZ",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-fb37b5210aac60",
+   "x": 0.7519,
+   "y": 0.7524,
+   "grupo": 2,
+   "titulo": "Back End Developer (Java)",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-f91fb96fe413a9",
+   "x": 0.4419,
+   "y": 0.352,
+   "grupo": 2,
+   "titulo": "Systems Integration & QA Engineer (All genders)",
+   "area": "qa"
+  },
+  {
+   "id": "arbeitnow-f811acca1a2aeb",
+   "x": 0.5361,
+   "y": 0.1865,
+   "grupo": 8,
+   "titulo": "Senior AI/ML Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-f381c998ebbfbd",
+   "x": 0.2159,
+   "y": 0.4057,
+   "grupo": 3,
+   "titulo": "Full Stack Developer (node.js)",
+   "area": "fullstack"
+  },
+  {
+   "id": "arbeitnow-f2672ac63ac9fb",
+   "x": 0.5804,
+   "y": 0.4398,
+   "grupo": 2,
+   "titulo": "Site Reliability Engineer, Vehicle SW",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-f212a53069b360",
+   "x": 0.5757,
+   "y": 0.5429,
+   "grupo": 7,
+   "titulo": "Senior DevSecOps Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-f1b01190d684f7",
+   "x": 0.4674,
+   "y": 0.4696,
+   "grupo": 2,
+   "titulo": "Software Architect - Tracking",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-eef62d0af8998d",
+   "x": 0.2055,
+   "y": 0.6522,
+   "grupo": 4,
+   "titulo": "Product Designer",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-ee19b5bdb02076",
+   "x": 0.6691,
+   "y": 0.0607,
+   "grupo": 2,
+   "titulo": "Junior Computational Geometry Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-ede4ef5def5d96",
+   "x": 0.2233,
+   "y": 0.5286,
+   "grupo": 3,
+   "titulo": "Werkstudent Content Management",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-ed4c75211f289c",
+   "x": 0.5194,
+   "y": 0.4725,
+   "grupo": 2,
+   "titulo": "Senior MLOps Engineer - Edge",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-ed2e0f5fba0a81",
+   "x": 0.4512,
+   "y": 0.8595,
+   "grupo": 4,
+   "titulo": "Werkstudent (m/w/d) IT Operations – SysOps, Client Management & Software",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-ecb930439f6d27",
+   "x": 0.4609,
+   "y": 0.3909,
+   "grupo": 2,
+   "titulo": "Software Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-ec376cda14fac8",
+   "x": 0.4405,
+   "y": 0.8457,
+   "grupo": 0,
+   "titulo": "IT System Engineer (m/w/d) Projektgeschäft",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-ebcca9ce2af586",
+   "x": 0.6096,
+   "y": 0.2114,
+   "grupo": 8,
+   "titulo": "System Test Automation Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-eaf682c5cc98ec",
+   "x": 0.2247,
+   "y": 0.6627,
+   "grupo": 0,
+   "titulo": "Product Design",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-e8fb50dcc332ec",
+   "x": 0.2934,
+   "y": 0.086,
+   "grupo": 4,
+   "titulo": "Legal AI Engineer (Zurich)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-e75d2a2200f052",
+   "x": 0.3447,
+   "y": 0.8952,
+   "grupo": 4,
+   "titulo": "Fundraising & Partnerships Manager*in (m/w/d)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-e6b1d7dcc67936",
+   "x": 0.4206,
+   "y": 0.7952,
+   "grupo": 4,
+   "titulo": "(Junior) IT Help Desk Specialist (f/m/d)",
+   "area": "soporte"
+  },
+  {
+   "id": "arbeitnow-e6ad81d89401e6",
+   "x": 0.7956,
+   "y": 0.2708,
+   "grupo": 1,
+   "titulo": "Senior Data Scientist / ML Engineer (Forecasting) | NDA",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-e64711ffa89303",
+   "x": 0.2393,
+   "y": 0.675,
+   "grupo": 0,
+   "titulo": "Produktentwickler und Projektleiter für Kunststoffverpackungen (m/w/d)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-e42b7b18d9d0d1",
+   "x": 0.4614,
+   "y": 0.5418,
+   "grupo": 7,
+   "titulo": "System Engineer (all genders) Datacenter Infrastructure",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-e41ab3258c85e1",
+   "x": 0.3185,
+   "y": 0.8817,
+   "grupo": 4,
+   "titulo": "Sales Strategic Sales Manager (m/w/d)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-e3909fbb5b70a8",
+   "x": 0.4252,
+   "y": 0.8095,
+   "grupo": 4,
+   "titulo": "Specialist Relatics (m/w/d)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-e338bab09c16ea",
+   "x": 0.6754,
+   "y": 0.6661,
+   "grupo": 7,
+   "titulo": "Cloud Platform Engineer (m/f/d) | Remote (Europe) | Full-time",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-e295f39361c3d7",
+   "x": 0.6614,
+   "y": 0.307,
+   "grupo": 1,
+   "titulo": "Data Science",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-e117847e6f4aff",
+   "x": 0.3409,
+   "y": 0.5408,
+   "grupo": 2,
+   "titulo": "Graduate Software Engineer",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-db68a8f25a409b",
+   "x": 0.3778,
+   "y": 0.1274,
+   "grupo": 8,
+   "titulo": "AI Trainers Network - English",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-d9fa00bc58287c",
+   "x": 0.5134,
+   "y": 0.1287,
+   "grupo": 8,
+   "titulo": "Tech Lead - AI & Innovation",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-d8d6e0db6b732c",
+   "x": 0.5285,
+   "y": 0.4548,
+   "grupo": 2,
+   "titulo": "Senior Platform Engineer (m/f/d)",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-d760927c457ff6",
+   "x": 0.3332,
+   "y": 0.8127,
+   "grupo": 0,
+   "titulo": "Engineering Manager (m/f/d)",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-d6128d35ea802e",
+   "x": 0.2762,
+   "y": 0.4078,
+   "grupo": 3,
+   "titulo": "Senior Fullstack Engineer",
+   "area": "fullstack"
+  },
+  {
+   "id": "arbeitnow-d072114ce4b764",
+   "x": 0.7338,
+   "y": 0.7813,
+   "grupo": 5,
+   "titulo": "Backend Engineer - Platform Security",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-d022ac957c2940",
+   "x": 0.4025,
+   "y": 0.8461,
+   "grupo": 0,
+   "titulo": "Engineering Manager - Software and System Testing (f/m/d)",
+   "area": "qa"
+  },
+  {
+   "id": "arbeitnow-cdb100e294bf68",
+   "x": 0.2877,
+   "y": 0.8617,
+   "grupo": 4,
+   "titulo": "Senior CRM Manager:in (Lifecycle & Retention) I E-Commerce I Growth I Achim, hybrid",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-cbce93be92a8c2",
+   "x": 0.5803,
+   "y": 0.1799,
+   "grupo": 8,
+   "titulo": "Applied Scientist/Machine Learning Engineer, Gaia",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-cb0585e0c8defe",
+   "x": 0.6921,
+   "y": 0.3291,
+   "grupo": 1,
+   "titulo": "Marketing Data Scientist",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-cae72b1e5dec6f",
+   "x": 0.4744,
+   "y": 0.6377,
+   "grupo": 0,
+   "titulo": "Junior GTM Engineer - Deutsch C1 - 100% remote",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-ca6383b752715b",
+   "x": 0.4243,
+   "y": 0.5393,
+   "grupo": 4,
+   "titulo": "Founders Associate Internship - CTO Office (all genders)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-c9bf83241a44d2",
+   "x": 0.2053,
+   "y": 0.4981,
+   "grupo": 4,
+   "titulo": "Frontend Developer E-Commerce mit Fokus Shopify",
+   "area": "frontend"
+  },
+  {
+   "id": "arbeitnow-c8f0a8aea2dc9e",
+   "x": 0.6902,
+   "y": 0.6609,
+   "grupo": 7,
+   "titulo": "Cloud Infrastructure Engineer",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-c8d335c0d45fb4",
+   "x": 0.0407,
+   "y": 0.5567,
+   "grupo": 6,
+   "titulo": "Senior iOS Developer, London, Contractor",
+   "area": "movil"
+  },
+  {
+   "id": "arbeitnow-c684261e408931",
+   "x": 0.7827,
+   "y": 0.469,
+   "grupo": 4,
+   "titulo": "Senior Business Data Scientist - Data & Transformation services",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-c588a62806f528",
+   "x": 0.3362,
+   "y": 0.5981,
+   "grupo": 0,
+   "titulo": "Graduate Software Engineer (Supply Chain + Operations)",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-c4d96874567882",
+   "x": 0.7906,
+   "y": 0.3368,
+   "grupo": 1,
+   "titulo": "Data analytics engineer",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-c21cc9383404be",
+   "x": 0.2754,
+   "y": 0.6023,
+   "grupo": 4,
+   "titulo": "Kfz-Meister gesucht – vielleicht ist es Zeit für eine Werkstatt, die wirklich zu dir passt.",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-c1f512e9695fb2",
+   "x": 0.3864,
+   "y": 0.6132,
+   "grupo": 0,
+   "titulo": "Embedded Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-be633e340cdbf7",
+   "x": 0.5213,
+   "y": 0.6588,
+   "grupo": 0,
+   "titulo": "Junior Netzwerk Engineer* // in Köln // bis zu 50.000€ (*m/w/d)",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-b78676acb52c2b",
+   "x": 0.2072,
+   "y": 0.4316,
+   "grupo": 3,
+   "titulo": "Web Developer",
+   "area": "fullstack"
+  },
+  {
+   "id": "arbeitnow-b432a4433af35a",
+   "x": 0.4008,
+   "y": 0.7152,
+   "grupo": 0,
+   "titulo": "Senior Field Product Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-b3ec8b31d38586",
+   "x": 0.4593,
+   "y": 0.3876,
+   "grupo": 2,
+   "titulo": "Solutions Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-b2e7de99af3afc",
+   "x": 0.5011,
+   "y": 0.4548,
+   "grupo": 2,
+   "titulo": "(Senior) Software Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-b2b8985fd74c99",
+   "x": 0.7387,
+   "y": 0.712,
+   "grupo": 7,
+   "titulo": "Senior Software Engineer",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-af4a1e6f2a92b1",
+   "x": 0.2509,
+   "y": 0.4967,
+   "grupo": 4,
+   "titulo": "(Senior) Backend Web Developer Shopify",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-ae0ece67f9bb73",
+   "x": 0.6565,
+   "y": 0.8225,
+   "grupo": 2,
+   "titulo": "Application Security Engineer",
+   "area": "seguridad"
+  },
+  {
+   "id": "arbeitnow-ad5f58d5b3a04a",
+   "x": 0.7327,
+   "y": 0.3231,
+   "grupo": 1,
+   "titulo": "Analytics Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-acad0d7721bec3",
+   "x": 0.7904,
+   "y": 0.7258,
+   "grupo": 4,
+   "titulo": "Senior Java Developer - E-Commerce + Accounting & Marketplaces - remote in EU",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-abf2b43d2c5d5c",
+   "x": 0.3614,
+   "y": 0.6903,
+   "grupo": 0,
+   "titulo": "Engineering Technician",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-a8f9ec479c20af",
+   "x": 0.3979,
+   "y": 0.3749,
+   "grupo": 2,
+   "titulo": "Staff/Principal Product Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-a07524f91100e7",
+   "x": 0.3499,
+   "y": 0.7932,
+   "grupo": 0,
+   "titulo": "Manager, Engineering - Identity",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-a02b34d3a55d1b",
+   "x": 0.3669,
+   "y": 0.7526,
+   "grupo": 0,
+   "titulo": "Engineering Director",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-9e1de09253ac3b",
+   "x": 0.3868,
+   "y": 0.3078,
+   "grupo": 2,
+   "titulo": "Senior Software Engineer - AI Platform",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-9d52bc3ec97666",
+   "x": 0.5172,
+   "y": 0.429,
+   "grupo": 2,
+   "titulo": "Embedded Automotive Platforms, Senior Software Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-9af6c6d0d3a89b",
+   "x": 0.51,
+   "y": 0.8369,
+   "grupo": 5,
+   "titulo": "IT & Security Manager",
+   "area": "seguridad"
+  },
+  {
+   "id": "arbeitnow-9a85c0b7ecdf3b",
+   "x": 0.2269,
+   "y": 0.612,
+   "grupo": 4,
+   "titulo": "Staff Digital Product Designer – E-Commerce / Web Platform",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-9a475c29eae384",
+   "x": 0.5383,
+   "y": 0.2264,
+   "grupo": 8,
+   "titulo": "Staff Robotics Engineer, AV Core",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-999384d7e2e296",
+   "x": 0.7052,
+   "y": 0.289,
+   "grupo": 1,
+   "titulo": "Data Engineer, Data Quality & Provenance",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-99360f61b20c59",
+   "x": 0.531,
+   "y": 0.2762,
+   "grupo": 2,
+   "titulo": "Lead Technical Program Manager, Data",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-96eb14fec054f4",
+   "x": 0.8255,
+   "y": 0.5926,
+   "grupo": 1,
+   "titulo": "Principal Backend Developer",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-9335b086951d56",
+   "x": 0.7057,
+   "y": 0.3235,
+   "grupo": 1,
+   "titulo": "Data Scientist - Product Analytics",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-92de2eb1e1e1c8",
+   "x": 0.8176,
+   "y": 0.4315,
+   "grupo": 1,
+   "titulo": "Senior Data Engineer (Azure Databricks)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-9195b023111f85",
+   "x": 0.8823,
+   "y": 0.6535,
+   "grupo": 0,
+   "titulo": "Stage - Chargé(e) de Projets CRM (H/F/X) - Janvier 2027",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-908d67c1b03d22",
+   "x": 0.2628,
+   "y": 0.3991,
+   "grupo": 3,
+   "titulo": "Senior Fullstack Engineer",
+   "area": "fullstack"
+  },
+  {
+   "id": "arbeitnow-8e579fb6fa8fe2",
+   "x": 0.4427,
+   "y": 0.0035,
+   "grupo": 0,
+   "titulo": "Senior Computer Vision Engineer - Perception",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-8e2b7974ef0a80",
+   "x": 0.4571,
+   "y": 0.54,
+   "grupo": 7,
+   "titulo": "Hardware Development Engineer - Data Handling System (all genders)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-8df979e78fc6cc",
+   "x": 0.3091,
+   "y": 0.1575,
+   "grupo": 4,
+   "titulo": "Solution Unit Lead - AI & Data",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-8d7d39b7fcdd33",
+   "x": 0.5899,
+   "y": 0.3579,
+   "grupo": 2,
+   "titulo": "Engineering Lead - Sports Platform",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-8ca256d0625241",
+   "x": 0.4749,
+   "y": 0.6375,
+   "grupo": 7,
+   "titulo": "SDR/Setter - 100% Remote/Vollzeit",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-8bd94d91266578",
+   "x": 0.4435,
+   "y": 0.0061,
+   "grupo": 8,
+   "titulo": "Computer Vision Engineer - Algorithms",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-89f12c4b1e9806",
+   "x": 0.2081,
+   "y": 0.4826,
+   "grupo": 3,
+   "titulo": "E-Commerce Webdeveloper Shopify",
+   "area": "frontend"
+  },
+  {
+   "id": "arbeitnow-86710a319a077e",
+   "x": 0.2246,
+   "y": 0.3833,
+   "grupo": 3,
+   "titulo": "IoT / ThingsBoard Developer (m/w/d)",
+   "area": "frontend"
+  },
+  {
+   "id": "arbeitnow-8647fb70b1c6c7",
+   "x": 0.3233,
+   "y": 0.9334,
+   "grupo": 4,
+   "titulo": "(Senior) Go to Market Scaling Manager - Germany (m/f/d)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-85107e7bbedb09",
+   "x": 0.3377,
+   "y": 0.8796,
+   "grupo": 4,
+   "titulo": "Partner Business Development & Sales (m/w/d)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-84b8ee6b5c10b1",
+   "x": 0.5711,
+   "y": 0.2455,
+   "grupo": 8,
+   "titulo": "Vehicle Performance Modelling Engineer, Robotics",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-83f3677bcfbc00",
+   "x": 0.5256,
+   "y": 0.7583,
+   "grupo": 5,
+   "titulo": "Senior Network Engineer",
+   "area": "soporte"
+  },
+  {
+   "id": "arbeitnow-8225b08252f323",
+   "x": 0.318,
+   "y": 0.5312,
+   "grupo": 4,
+   "titulo": "(Senior) Software Developer (m/w/d)",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-80c6ec547a0f95",
+   "x": 0.4095,
+   "y": 0.3597,
+   "grupo": 2,
+   "titulo": "Product Engineer (all genders)",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-805bb566725519",
+   "x": 0.6693,
+   "y": 0.4933,
+   "grupo": 4,
+   "titulo": "Stage Consultant Data & Tech F/H",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-7fe244f2d2cef9",
+   "x": 0.5925,
+   "y": 0.169,
+   "grupo": 8,
+   "titulo": "Machine Learning Engineer, Synthetic Data",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-7f7ee361cd44f9",
+   "x": 0.7487,
+   "y": 0.2777,
+   "grupo": 1,
+   "titulo": "Data Engineer, App SW",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-7f57077ff940c8",
+   "x": 0.6969,
+   "y": 0.2986,
+   "grupo": 1,
+   "titulo": "Data Scientist, Data Quality & Provenance Team",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-7cd3f428bbdec5",
+   "x": 0.1813,
+   "y": 0.7825,
+   "grupo": 4,
+   "titulo": "Strategic Project Manager - QA&RA / RD",
+   "area": "qa"
+  },
+  {
+   "id": "arbeitnow-7866fef5a1126d",
+   "x": 0.4841,
+   "y": 0.3051,
+   "grupo": 2,
+   "titulo": "Senior Software Engineer, GenAI Platform",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-77a7dea8ef7b9e",
+   "x": 0.7598,
+   "y": 0.3958,
+   "grupo": 1,
+   "titulo": "Technical Lead, Data Platform Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-774acf922ad898",
+   "x": 0.6589,
+   "y": 0.2298,
+   "grupo": 8,
+   "titulo": "Forward Deployed Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-75a423eac6cb1d",
+   "x": 0.3618,
+   "y": 0.7092,
+   "grupo": 0,
+   "titulo": "Senior Embedded Development Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-743e657a0e518d",
+   "x": 0.3218,
+   "y": 0.9042,
+   "grupo": 4,
+   "titulo": "Director, Business Transformation and Value Consulting",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-7323db7d863d9a",
+   "x": 0.2277,
+   "y": 0.5457,
+   "grupo": 3,
+   "titulo": "Werkstudent:in Webentwicklung (M/W/D) In Dortmund - Keine Überstunden",
+   "area": "frontend"
+  },
+  {
+   "id": "arbeitnow-72b11c4a7309bf",
+   "x": 0.4058,
+   "y": 0.9103,
+   "grupo": 4,
+   "titulo": "SAP SuccessFactors Consultant (m/w/d)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-7109310b5c9bd8",
+   "x": 0.7427,
+   "y": 0.459,
+   "grupo": 0,
+   "titulo": "Data Delivery Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-6ff4893b00e70e",
+   "x": 0.4313,
+   "y": 0.6693,
+   "grupo": 0,
+   "titulo": "STAGE - Junior Fullstack Engineer - Jobexit",
+   "area": "fullstack"
+  },
+  {
+   "id": "arbeitnow-6f8f0393dd4cec",
+   "x": 0.3373,
+   "y": 0.17,
+   "grupo": 0,
+   "titulo": "Tech Lead - Remote Assist, Robotaxi",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-6d50a8b8eabfb7",
+   "x": 0.5571,
+   "y": 0.0,
+   "grupo": 4,
+   "titulo": "Team Lead - Perception",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-6d2a03ede13fab",
+   "x": 0.6194,
+   "y": 0.8579,
+   "grupo": 5,
+   "titulo": "Lead Application Security Engineer",
+   "area": "seguridad"
+  },
+  {
+   "id": "arbeitnow-6c5b1c210c291c",
+   "x": 0.831,
+   "y": 0.2955,
+   "grupo": 1,
+   "titulo": "Data Scientist / Data Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-6bba34624c525c",
+   "x": 0.2931,
+   "y": 0.0855,
+   "grupo": 4,
+   "titulo": "Legal AI Counsel (Zurich)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-6b436dee1553a8",
+   "x": 0.5479,
+   "y": 0.0841,
+   "grupo": 8,
+   "titulo": "Lead ML Product Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-6a79e5b02508d1",
+   "x": 0.4899,
+   "y": 0.7017,
+   "grupo": 0,
+   "titulo": "Senior Automation & OT Engineer e/v/e/r/y/o/n/e",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-691675cf19bdcd",
+   "x": 0.188,
+   "y": 0.6208,
+   "grupo": 4,
+   "titulo": "Customer Integration Engineer, App SW",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-663bb734572a95",
+   "x": 0.5707,
+   "y": 0.4,
+   "grupo": 2,
+   "titulo": "Founding Backend Engineer(Go)",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-65b6fc448eb6f8",
+   "x": 0.0699,
+   "y": 0.5691,
+   "grupo": 6,
+   "titulo": "Senior Android Engineer - AI Product",
+   "area": "movil"
+  },
+  {
+   "id": "arbeitnow-64a739ec7a812d",
+   "x": 0.5995,
+   "y": 0.6871,
+   "grupo": 7,
+   "titulo": "Senior Software Engineer, Platform - AI Portal",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-648f512065e17c",
+   "x": 0.3522,
+   "y": 0.3481,
+   "grupo": 2,
+   "titulo": "Forward Deployed Engineer",
+   "area": "fullstack"
+  },
+  {
+   "id": "arbeitnow-63e70d1048d615",
+   "x": 0.6691,
+   "y": 0.0608,
+   "grupo": 2,
+   "titulo": "Senior Computational Geometry Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-63647a5a34539c",
+   "x": 0.5812,
+   "y": 0.1439,
+   "grupo": 8,
+   "titulo": "Staff Machine Learning Engineer - Ops",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-60ed5ac712e0e7",
+   "x": 0.2317,
+   "y": 0.553,
+   "grupo": 4,
+   "titulo": "Traumpraktikum mit Perspektive: Werde Fachinformatiker für Anwendungsentwicklung (m/w/d) bei uns in Berlin!",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-60ec26838243f8",
+   "x": 0.3281,
+   "y": 0.6718,
+   "grupo": 0,
+   "titulo": "Mechanical Design Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-5df1c73a1cf85c",
+   "x": 0.956,
+   "y": 0.3312,
+   "grupo": 1,
+   "titulo": "Senior Power BI Developer / BI Engineer (Azure Databricks)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-5db5919bd6b21c",
+   "x": 0.3282,
+   "y": 0.8685,
+   "grupo": 4,
+   "titulo": "(Junior) Business Development Manager (m/w/d)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-5daa45ad95b0db",
+   "x": 0.7745,
+   "y": 0.4583,
+   "grupo": 1,
+   "titulo": "Senior Delivery Lead / Projektleiter/-in Data & Analytics (Azure Databricks)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-5c8b6fab05092d",
+   "x": 0.2008,
+   "y": 0.3726,
+   "grupo": 3,
+   "titulo": "Full-Stack Softwareentwickler (m/w/d) React/Next.js oder Angular + Nest.js/Node.js - 100% Remote",
+   "area": "fullstack"
+  },
+  {
+   "id": "arbeitnow-59fbaae385c70c",
+   "x": 0.5279,
+   "y": 0.3539,
+   "grupo": 2,
+   "titulo": "Software Engineer, Simulation",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-58b50cd17e89c4",
+   "x": 0.4434,
+   "y": 0.8162,
+   "grupo": 4,
+   "titulo": "Dozent Fachinformatiker Systemintegration (m/w/d)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-574d83121acb97",
+   "x": 0.8155,
+   "y": 0.5052,
+   "grupo": 1,
+   "titulo": "Senior Planning Manager - Data Centre Infrastructure",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-572275adac03d2",
+   "x": 0.8291,
+   "y": 0.4486,
+   "grupo": 1,
+   "titulo": "Senior Test & Data Quality Engineer (Azure Databricks)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-567537f4ca1de8",
+   "x": 0.2488,
+   "y": 0.8874,
+   "grupo": 4,
+   "titulo": "Product Owner (H/F/N)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-54ad30acbf898d",
+   "x": 0.3976,
+   "y": 0.8157,
+   "grupo": 4,
+   "titulo": "AI Enablement Consultant (m/w/d)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-540fac955c93d9",
+   "x": 0.3591,
+   "y": 0.8932,
+   "grupo": 4,
+   "titulo": "Client Service Director-Public Sector (w/m/d)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-4e5195c4b8d741",
+   "x": 0.4991,
+   "y": 0.4712,
+   "grupo": 2,
+   "titulo": "Senior C++ Developer (Contract)",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-4be46a02ad3c0e",
+   "x": 0.4843,
+   "y": 0.3469,
+   "grupo": 2,
+   "titulo": "Senior Software Engineer (Capacity and Quota Management)",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-4b18b2b7d38365",
+   "x": 0.5048,
+   "y": 0.133,
+   "grupo": 8,
+   "titulo": "AI & Platform Innovation Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-4af03d7ed0d57a",
+   "x": 0.5022,
+   "y": 0.4481,
+   "grupo": 2,
+   "titulo": "Application Software Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-4acbe4eca4fa90",
+   "x": 0.8426,
+   "y": 0.552,
+   "grupo": 5,
+   "titulo": "Senior Oracle Fusion HCM Security Specialist (Freelance)",
+   "area": "seguridad"
+  },
+  {
+   "id": "arbeitnow-47ca1c5af796ad",
+   "x": 0.5422,
+   "y": 0.5685,
+   "grupo": 7,
+   "titulo": "SW-Entwickler (all gender) Integration und DevOps",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-4731f537ae7f7f",
+   "x": 0.8608,
+   "y": 0.4752,
+   "grupo": 1,
+   "titulo": "Senior Manager - Internal Audit",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-45b073efeab2bf",
+   "x": 0.7468,
+   "y": 0.4037,
+   "grupo": 1,
+   "titulo": "Lead Product Data Scientist",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-44425fbfbc407d",
+   "x": 0.6172,
+   "y": 0.2667,
+   "grupo": 8,
+   "titulo": "Staff Validation Systems Engineer, AI Validation",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-437609e02d1932",
+   "x": 0.3358,
+   "y": 0.2531,
+   "grupo": 8,
+   "titulo": "Senior AI & Flight Dynamics Integration Engineer (All genders)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-3f868192f24f86",
+   "x": 0.7509,
+   "y": 0.3417,
+   "grupo": 1,
+   "titulo": "Manager - Tax Data Analytics Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-3dab2d4254482f",
+   "x": 0.3599,
+   "y": 0.5716,
+   "grupo": 2,
+   "titulo": "Senior Programmer, AI and Creation Tools",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-3d58a9db7dc8e8",
+   "x": 0.8256,
+   "y": 0.5059,
+   "grupo": 1,
+   "titulo": "Senior Solution / Data Architect (Azure Databricks)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-3d405872045470",
+   "x": 0.0294,
+   "y": 0.5447,
+   "grupo": 6,
+   "titulo": "Senior iOS Engineer",
+   "area": "movil"
+  },
+  {
+   "id": "arbeitnow-3cadd9d5002c5d",
+   "x": 0.6419,
+   "y": 0.6754,
+   "grupo": 7,
+   "titulo": "Azure Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-3a710bf4f5bed8",
+   "x": 0.4265,
+   "y": 0.174,
+   "grupo": 8,
+   "titulo": "ADAS Feature Engineer, App SW",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-395dc5f9eabab2",
+   "x": 0.4245,
+   "y": 0.425,
+   "grupo": 2,
+   "titulo": "Senior Software Engineer (Backend) - New Verticals",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-35af63e9a62161",
+   "x": 0.6276,
+   "y": 0.7439,
+   "grupo": 7,
+   "titulo": "Senior Backend Engineer(Go), Storage Platform",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-33bbc1bcd7b48c",
+   "x": 0.5977,
+   "y": 0.6472,
+   "grupo": 7,
+   "titulo": "Platform Engineer, SDO",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-307a29c407e87c",
+   "x": 0.2922,
+   "y": 0.804,
+   "grupo": 0,
+   "titulo": "Legal Engineer Manager, Product Specialist, EMEA",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-2de8adf045bbcd",
+   "x": 0.4789,
+   "y": 0.0968,
+   "grupo": 8,
+   "titulo": "Data & AI Pre-Sales Consultant",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-2aa083c2595284",
+   "x": 0.4827,
+   "y": 0.8473,
+   "grupo": 5,
+   "titulo": "IT-Systemadministrator Infrastruktur & Security (m/w/d)",
+   "area": "seguridad"
+  },
+  {
+   "id": "arbeitnow-2a015c2c2ad153",
+   "x": 0.3136,
+   "y": 0.8631,
+   "grupo": 4,
+   "titulo": "Product Manager*in (m/w/d)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-293ccd61d73552",
+   "x": 0.2105,
+   "y": 0.4489,
+   "grupo": 3,
+   "titulo": "Trainee Web Development",
+   "area": "frontend"
+  },
+  {
+   "id": "arbeitnow-2882d2c056af5f",
+   "x": 0.3525,
+   "y": 0.8471,
+   "grupo": 0,
+   "titulo": "Go-to-Market Engineer (m/w/d)",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-2828ad4cfcac2f",
+   "x": 0.3723,
+   "y": 0.1772,
+   "grupo": 8,
+   "titulo": "Platform Engineer, AI Enablement",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-27a5a1faed4ddb",
+   "x": 0.3465,
+   "y": 0.3364,
+   "grupo": 2,
+   "titulo": "Forward Deployed Engineer - Munich",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-250e181a1c8804",
+   "x": 0.2883,
+   "y": 0.739,
+   "grupo": 0,
+   "titulo": "Critical Operations Technician - Switzerland",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-22f1ece4e1e721",
+   "x": 0.7622,
+   "y": 0.7197,
+   "grupo": 2,
+   "titulo": "Senior Software Engineer (Java)",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-20a633644ff07f",
+   "x": 0.6808,
+   "y": 0.3462,
+   "grupo": 1,
+   "titulo": "Working Student - Data & Financial Research eCommerce (m/f/d)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-20366c11ff7140",
+   "x": 0.2402,
+   "y": 0.889,
+   "grupo": 4,
+   "titulo": "Product Owner - Data Analytics (m/w/d)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-201fa83334a2ea",
+   "x": 0.2471,
+   "y": 0.2192,
+   "grupo": 0,
+   "titulo": "Solutions Engineer, Payments Infrastructure",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-1f7992affe98e1",
+   "x": 0.3844,
+   "y": 0.227,
+   "grupo": 2,
+   "titulo": "AI Architect / AI engineering lead",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-1ef9a304ce6079",
+   "x": 0.5632,
+   "y": 0.1121,
+   "grupo": 8,
+   "titulo": "Director of Engineering, KYX",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-1d6b788d2df173",
+   "x": 0.5492,
+   "y": 0.464,
+   "grupo": 2,
+   "titulo": "IT Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-1bfd4000503ad4",
+   "x": 0.557,
+   "y": 0.1878,
+   "grupo": 8,
+   "titulo": "Senior Machine Learning Engineer, AV Core",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-1950ee5bbdf979",
+   "x": 0.3306,
+   "y": 0.7196,
+   "grupo": 0,
+   "titulo": "Senior Forward Deployed Engineer - NA",
+   "area": "fullstack"
+  },
+  {
+   "id": "arbeitnow-1839609351aacb",
+   "x": 0.723,
+   "y": 0.6438,
+   "grupo": 2,
+   "titulo": "Senior Backend Software Engineer (Cloud Monetization Platform)",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-17d74203db98ee",
+   "x": 0.3315,
+   "y": 0.8266,
+   "grupo": 0,
+   "titulo": "Projektleiter / Teamleiter Architektur (m/w/d) oder Senior Architekt mit Teamverantwortung (m/w/d)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-17ae2d9aa72ca1",
+   "x": 0.3583,
+   "y": 0.7128,
+   "grupo": 0,
+   "titulo": "Senior Project Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-16c006bea0edda",
+   "x": 0.7447,
+   "y": 0.2349,
+   "grupo": 1,
+   "titulo": "Data Scientist",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-163172038f2901",
+   "x": 0.5074,
+   "y": 0.2216,
+   "grupo": 8,
+   "titulo": "Staff Applied AI Engineer - Backend",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-153264166537ae",
+   "x": 0.4285,
+   "y": 0.3539,
+   "grupo": 2,
+   "titulo": "Software Engineer - Systems Modeling (all genders)",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-14bfb1f04da956",
+   "x": 0.3401,
+   "y": 0.3743,
+   "grupo": 2,
+   "titulo": "Principle Software Engineer - Product, Platform, Infrastructure",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-14845f55c8cc77",
+   "x": 0.5387,
+   "y": 0.843,
+   "grupo": 5,
+   "titulo": "IT-Projektmanager Cybersecurity (m/w/d)",
+   "area": "seguridad"
+  },
+  {
+   "id": "arbeitnow-13d427952fd0eb",
+   "x": 0.3807,
+   "y": 0.3807,
+   "grupo": 2,
+   "titulo": "Senior Product Engineer",
+   "area": "fullstack"
+  },
+  {
+   "id": "arbeitnow-1265f7aac195cf",
+   "x": 0.5389,
+   "y": 0.2495,
+   "grupo": 8,
+   "titulo": "Staff Tech Lead Manager, Machine Learning, Vision Models",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-1206286185e66d",
+   "x": 0.1087,
+   "y": 0.6113,
+   "grupo": 6,
+   "titulo": "Senior Mobile Engineer - Grafana Ops - IRM | UK | Remote",
+   "area": "movil"
+  },
+  {
+   "id": "arbeitnow-10c52cd8c25dfe",
+   "x": 0.8826,
+   "y": 0.6524,
+   "grupo": 1,
+   "titulo": "Stage - Data integrateur (F/H/X) - Janvier 2027",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-10342477c38ace",
+   "x": 0.3751,
+   "y": 0.1257,
+   "grupo": 8,
+   "titulo": "AI Trainers Network - Greek",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-0fb0e0b34b359c",
+   "x": 0.3083,
+   "y": 0.8787,
+   "grupo": 4,
+   "titulo": "Senior Performance Marketing Manager (m/w/d)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-0eeac90d2855e2",
+   "x": 0.5185,
+   "y": 0.8688,
+   "grupo": 5,
+   "titulo": "AI Security Engineer (f/m/d)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-0e0e6afd142e72",
+   "x": 0.2908,
+   "y": 0.4208,
+   "grupo": 2,
+   "titulo": "Senior Engineering Manager (m/f/d)",
+   "area": "fullstack"
+  },
+  {
+   "id": "arbeitnow-0d56102077c72a",
+   "x": 0.3468,
+   "y": 0.8281,
+   "grupo": 0,
+   "titulo": "Engineering Manager, Business Technology (m/f/d)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-0c140c5487275b",
+   "x": 0.3641,
+   "y": 0.8247,
+   "grupo": 0,
+   "titulo": "Head of Software Engineering (m/w/d)",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-0b33188ed11e80",
+   "x": 0.5254,
+   "y": 0.2711,
+   "grupo": 8,
+   "titulo": "Lead Technical Program Manager, AI Platform",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-08c6e24e02d5ec",
+   "x": 0.3555,
+   "y": 0.5784,
+   "grupo": 0,
+   "titulo": "Senior Software Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-080801629c74bb",
+   "x": 0.4139,
+   "y": 0.7522,
+   "grupo": 0,
+   "titulo": "Senior Field Service Engineer (m/f/d)",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-07dd79b8df839b",
+   "x": 0.5878,
+   "y": 0.5833,
+   "grupo": 7,
+   "titulo": "DevOps Engineer",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-07a7114f927955",
+   "x": 0.2328,
+   "y": 0.6189,
+   "grupo": 4,
+   "titulo": "UX/UI Designer (m/w/d) SaaS & digitale Produkte",
+   "area": "frontend"
+  },
+  {
+   "id": "arbeitnow-06d2c3441fac3c",
+   "x": 0.4153,
+   "y": 0.4159,
+   "grupo": 2,
+   "titulo": "Senior Full Stack Engineer",
+   "area": "fullstack"
+  },
+  {
+   "id": "arbeitnow-06bb6b34f68407",
+   "x": 0.3221,
+   "y": 0.7543,
+   "grupo": 0,
+   "titulo": "Senior Engineering Manager, Grafana Frontend | United Kingdom | Remote",
+   "area": "frontend"
+  },
+  {
+   "id": "arbeitnow-0450d9f0a69401",
+   "x": 0.714,
+   "y": 0.2359,
+   "grupo": 1,
+   "titulo": "AI First Data Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-0446f8f602c434",
+   "x": 0.3805,
+   "y": 0.7069,
+   "grupo": 0,
+   "titulo": "Field Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-0387e7d4845784",
+   "x": 0.4031,
+   "y": 0.0812,
+   "grupo": 4,
+   "titulo": "Business Unit Head - AI Payments App",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-0294d01150ecfd",
+   "x": 0.7798,
+   "y": 0.2572,
+   "grupo": 1,
+   "titulo": "Data Scientist - Intern",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-01b5d3e8c2fbb4",
+   "x": 0.5965,
+   "y": 0.5822,
+   "grupo": 7,
+   "titulo": "DevOps Engineer (x/f/m)",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-00a00feeb1cde6",
+   "x": 0.342,
+   "y": 0.4816,
+   "grupo": 2,
+   "titulo": "TYPO3 Developer - Senior & Mid-Level (w/m/d)",
+   "area": "backend"
+  },
+  {
+   "id": "remotive-f64d0bd8e1ab7d",
+   "x": 0.4196,
+   "y": 0.2818,
+   "grupo": 2,
+   "titulo": "Software Engineer / AI Code Trainer (Python, Web, Full Stack)",
+   "area": "fullstack"
+  },
+  {
+   "id": "getonboard-ce770f8b1150f5",
+   "x": 0.4094,
+   "y": 0.9119,
+   "grupo": 4,
+   "titulo": "SAP MM/Wm",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-ea5da520a7986d",
+   "x": 0.0742,
+   "y": 0.5807,
+   "grupo": 6,
+   "titulo": "Senior Product Engineer - Android/Kotlin",
+   "area": "movil"
+  },
+  {
+   "id": "arbeitnow-e7c7e2570cb1c3",
+   "x": 0.3679,
+   "y": 0.6732,
+   "grupo": 0,
+   "titulo": "Electronics Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-e795a726820208",
+   "x": 0.1625,
+   "y": 0.8731,
+   "grupo": 4,
+   "titulo": "[ VO2 FORCE ] - Business Analyst Senior – Salesforce Financial Services Cloud",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-d1402736178aee",
+   "x": 0.1492,
+   "y": 0.8581,
+   "grupo": 4,
+   "titulo": "[ VO2 FORCE ] - QA Engineer",
+   "area": "qa"
+  },
+  {
+   "id": "arbeitnow-c16291b2b1fa50",
+   "x": 0.2958,
+   "y": 0.899,
+   "grupo": 4,
+   "titulo": "Product Manager, Healthcare (H/F)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-a6d04bad54d3a9",
+   "x": 0.4565,
+   "y": 0.2432,
+   "grupo": 2,
+   "titulo": "Staff AI Engineer - Architecture skills",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-9dbef4c0da7eb9",
+   "x": 0.7788,
+   "y": 0.3562,
+   "grupo": 1,
+   "titulo": "Senior Data Engineer - Real time analytics",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-92707b9448f3a5",
+   "x": 0.4035,
+   "y": 0.3942,
+   "grupo": 2,
+   "titulo": "Staff Software Engineer",
+   "area": "fullstack"
+  },
+  {
+   "id": "arbeitnow-8d2811094cf020",
+   "x": 0.6979,
+   "y": 0.368,
+   "grupo": 1,
+   "titulo": "Senior Data Scientist - Pricing",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-83186ffb0a9056",
+   "x": 0.1602,
+   "y": 0.8727,
+   "grupo": 4,
+   "titulo": "[VO2 FORCE] - Consultant CRM : Salesforce Marketing Cloud / DATA",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-7b7b0d9ac98410",
+   "x": 0.5575,
+   "y": 0.8573,
+   "grupo": 5,
+   "titulo": "Security Engineer (Hybrid or Remote)",
+   "area": "seguridad"
+  },
+  {
+   "id": "arbeitnow-7979b76a382c8c",
+   "x": 0.7066,
+   "y": 0.271,
+   "grupo": 1,
+   "titulo": "Data Quality Operations Intern (x/f/m)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-6330e734e8488e",
+   "x": 0.5179,
+   "y": 0.3748,
+   "grupo": 2,
+   "titulo": "Electronics Engineering Intern",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-4973d686ea7029",
+   "x": 0.2869,
+   "y": 0.9328,
+   "grupo": 4,
+   "titulo": "Senior Consultant Healthcare (w/m/d) 80-100%",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-44a5189997613d",
+   "x": 0.4921,
+   "y": 0.4217,
+   "grupo": 2,
+   "titulo": "Production Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-412798d6124f91",
+   "x": 0.5088,
+   "y": 0.6039,
+   "grupo": 0,
+   "titulo": "CDI - DESIGNER JUNIOR JERSEY (H/F)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-054f9be8f83b4a",
+   "x": 0.7945,
+   "y": 0.4122,
+   "grupo": 1,
+   "titulo": "Performance and Data Engineer F/H - CDI - Toulouse, Montpellier, Paris",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-1e08c03d9191fd",
+   "x": 0.2013,
+   "y": 0.3472,
+   "grupo": 3,
+   "titulo": "Full-Stack Mobile | React Native + Java",
+   "area": "fullstack"
+  },
+  {
+   "id": "arbeitnow-eef8a5d06b3602",
+   "x": 0.4571,
+   "y": 0.4375,
+   "grupo": 2,
+   "titulo": "Senior Software Engineer - Paris",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-d96e8756c44981",
+   "x": 0.3482,
+   "y": 0.212,
+   "grupo": 8,
+   "titulo": "Senior Software Engineer - Distributed Systems (Applied AI)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-d2b3850827b7a7",
+   "x": 0.2128,
+   "y": 0.4005,
+   "grupo": 3,
+   "titulo": "Développeur Full Stack JS",
+   "area": "fullstack"
+  },
+  {
+   "id": "arbeitnow-d1e5e8ded86c04",
+   "x": 0.5095,
+   "y": 0.7028,
+   "grupo": 7,
+   "titulo": "Senior Software Engineer - Autonomous Ops & Maintenance (ATOM)",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-c4518dbcbe756d",
+   "x": 0.3225,
+   "y": 0.445,
+   "grupo": 2,
+   "titulo": "Senior Web Compatibility Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-a4d3b7936829f4",
+   "x": 0.663,
+   "y": 0.8794,
+   "grupo": 5,
+   "titulo": "Senior Privacy Engineer",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-9aa5259cd49c3f",
+   "x": 0.5384,
+   "y": 0.9001,
+   "grupo": 5,
+   "titulo": "Director, International Privacy Lead and Data Protection Officer",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-9514aca8f3a11d",
+   "x": 0.3667,
+   "y": 0.1696,
+   "grupo": 8,
+   "titulo": "AI Solutions Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-75adda9fc28f4d",
+   "x": 0.5572,
+   "y": 0.0002,
+   "grupo": 4,
+   "titulo": "Team Lead Website",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-706bc3fd0c0d1b",
+   "x": 0.3893,
+   "y": 0.261,
+   "grupo": 8,
+   "titulo": "Master Trainer OpenAI (AI & Cloud Partners) (H/F), Paris",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-6ab17b17d0f12b",
+   "x": 0.0565,
+   "y": 0.5599,
+   "grupo": 6,
+   "titulo": "Senior iOS Engineer (KMP) - POS",
+   "area": "movil"
+  },
+  {
+   "id": "arbeitnow-6445ef3f529bc9",
+   "x": 0.4622,
+   "y": 0.4449,
+   "grupo": 2,
+   "titulo": "Lead Software Engineer - Paris",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-591ea6e6a15383",
+   "x": 0.3503,
+   "y": 0.9735,
+   "grupo": 4,
+   "titulo": "Key Account Manager Automotive France (m/f/d)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-2e7950a41a2da5",
+   "x": 0.4247,
+   "y": 0.1971,
+   "grupo": 8,
+   "titulo": "AI Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-24c9c589b1c591",
+   "x": 0.352,
+   "y": 0.9753,
+   "grupo": 4,
+   "titulo": "(Senior) Account Executive - France",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-17f0c42f23447d",
+   "x": 0.8556,
+   "y": 0.2265,
+   "grupo": 1,
+   "titulo": "Senior ML Engineer | Kimchi (LLM Inference Optimization)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-10977df66447ad",
+   "x": 0.2725,
+   "y": 0.3369,
+   "grupo": 3,
+   "titulo": "Web Designer | UX/UI",
+   "area": "frontend"
+  },
+  {
+   "id": "arbeitnow-045593e2bdbc71",
+   "x": 0.4652,
+   "y": 0.0854,
+   "grupo": 8,
+   "titulo": "Business Development Manager - AI Data Solutions (Paris)",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-e3ec7a641c92c7",
+   "x": 0.6141,
+   "y": 0.6954,
+   "grupo": 7,
+   "titulo": "Infrastructure Software Engineer",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-bf19a69277b4d3",
+   "x": 0.2566,
+   "y": 0.2015,
+   "grupo": 0,
+   "titulo": "Solution Engineer 100% (a)",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-a038f50325cba4",
+   "x": 0.2764,
+   "y": 0.9296,
+   "grupo": 4,
+   "titulo": "Sales Manager Kliniksoftware Schweiz (80–100 %)",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-8587c9794d6e81",
+   "x": 0.5302,
+   "y": 0.3509,
+   "grupo": 2,
+   "titulo": "Software Engineer, Simulation (Digital Twins)",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-77a0283c76180f",
+   "x": 0.503,
+   "y": 0.3696,
+   "grupo": 2,
+   "titulo": "Software Engineer Intern - Industrialization",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-667e0e9281111a",
+   "x": 0.3795,
+   "y": 0.3651,
+   "grupo": 2,
+   "titulo": "Product Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-5d7958e65673d9",
+   "x": 0.5512,
+   "y": 0.3122,
+   "grupo": 2,
+   "titulo": "Software Engineer, Robot Autonomy (Reliability & Test Infrastructure)",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-2c6385d30f29a4",
+   "x": 0.2905,
+   "y": 0.3369,
+   "grupo": 2,
+   "titulo": "Software Engineer, Command Centre (Frontend & UI/UX)",
+   "area": "frontend"
+  },
+  {
+   "id": "arbeitnow-1432219a8f790f",
+   "x": 0.7808,
+   "y": 0.3068,
+   "grupo": 1,
+   "titulo": "Manager - Data ScientistH/F",
+   "area": "datos"
+  },
+  {
+   "id": "remotive-12a4a0145e88a6",
+   "x": 0.3163,
+   "y": 0.4118,
+   "grupo": 3,
+   "titulo": "Senior React Full-stack Developer",
+   "area": "fullstack"
+  },
+  {
+   "id": "getonboard-fa3c01932dc522",
+   "x": 0.7911,
+   "y": 0.2872,
+   "grupo": 1,
+   "titulo": "Data Scientist",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-e2ae117cd705a7",
+   "x": 0.5861,
+   "y": 0.8398,
+   "grupo": 5,
+   "titulo": "Arquitecto de Ciberseguridad",
+   "area": "seguridad"
+  },
+  {
+   "id": "getonboard-b6809958a8b4cf",
+   "x": 0.8289,
+   "y": 0.331,
+   "grupo": 1,
+   "titulo": "Data Engineer Semi Senior",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-ac953aa221599f",
+   "x": 0.0325,
+   "y": 0.5313,
+   "grupo": 6,
+   "titulo": "Senior iOS Developer",
+   "area": "movil"
+  },
+  {
+   "id": "getonboard-023bde49f51b88",
+   "x": 0.766,
+   "y": 0.2088,
+   "grupo": 1,
+   "titulo": "Applied Scientist",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-f9369cbfa135d0",
+   "x": 0.163,
+   "y": 0.7761,
+   "grupo": 4,
+   "titulo": "Telecoms QA Director",
+   "area": "qa"
+  },
+  {
+   "id": "arbeitnow-f01091ad15d558",
+   "x": 0.725,
+   "y": 0.1855,
+   "grupo": 8,
+   "titulo": "Data selection and quality evaluation for biological foundation models",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-e7d8fe71845c6f",
+   "x": 0.7499,
+   "y": 0.7616,
+   "grupo": 3,
+   "titulo": "Java Backend Entwickler",
+   "area": "backend"
+  },
+  {
+   "id": "arbeitnow-dc5ea13da31ee2",
+   "x": 0.6912,
+   "y": 0.8642,
+   "grupo": 5,
+   "titulo": "Staff Cryptography Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-cdf226715e599f",
+   "x": 0.3689,
+   "y": 0.1202,
+   "grupo": 8,
+   "titulo": "AI Trainers Network - Maltese",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-bb537344bec99d",
+   "x": 0.3165,
+   "y": 0.6671,
+   "grupo": 0,
+   "titulo": "Mechanical Engineer - Design for Cost & Product Improvement",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-a42b336ec2c9ea",
+   "x": 0.672,
+   "y": 0.2685,
+   "grupo": 1,
+   "titulo": "Manufacturing Quality Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-852e23fac1a8ec",
+   "x": 0.5701,
+   "y": 0.6069,
+   "grupo": 7,
+   "titulo": "Staff DevSecOps Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-7bb024009edf95",
+   "x": 0.7052,
+   "y": 0.8676,
+   "grupo": 5,
+   "titulo": "Distinguished PQC Cryptography & Architecture Leader",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-659bfe9b9f51b7",
+   "x": 0.457,
+   "y": 0.7718,
+   "grupo": 4,
+   "titulo": "Senior R&D Scientist",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-4a3cdde1ce3271",
+   "x": 0.6794,
+   "y": 0.4847,
+   "grupo": 4,
+   "titulo": "Practice Lead Media Data Consulting & Solutions (m/w/d) Österreich & Schweiz",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-491c1846bf8f5d",
+   "x": 0.7195,
+   "y": 0.6269,
+   "grupo": 7,
+   "titulo": "Senior Cloud Operations Engineer (all genders) CH",
+   "area": "devops"
+  },
+  {
+   "id": "arbeitnow-480c72697f01c9",
+   "x": 0.7036,
+   "y": 0.8676,
+   "grupo": 5,
+   "titulo": "Principal Engineer - Classical Cryptography & Architecture",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-44743b9affc154",
+   "x": 0.5575,
+   "y": 0.7303,
+   "grupo": 5,
+   "titulo": "Staff System Architect -SNSPD Systems",
+   "area": "otra"
+  },
+  {
+   "id": "arbeitnow-16275b313cc5ee",
+   "x": 0.1283,
+   "y": 0.6438,
+   "grupo": 0,
+   "titulo": "Helicopter Engineer - ACH135 | Yacht-Based | Med & Caribbean",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-0616afa4a1b0aa",
+   "x": 0.4037,
+   "y": 0.6962,
+   "grupo": 0,
+   "titulo": "Senior Mechanical Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "getonboard-f8503d3a33ef60",
+   "x": 0.2028,
+   "y": 0.3254,
+   "grupo": 3,
+   "titulo": "Android Developer",
+   "area": "movil"
+  },
+  {
+   "id": "getonboard-f43ebf86830fd4",
+   "x": 0.0,
+   "y": 0.5306,
+   "grupo": 6,
+   "titulo": "Mobile Developer iOS Swift",
+   "area": "movil"
+  },
+  {
+   "id": "getonboard-e4aa41c80ecd0f",
+   "x": 0.7152,
+   "y": 0.3421,
+   "grupo": 1,
+   "titulo": "Growth Data Analyst",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-74ac28e76f5168",
+   "x": 0.5051,
+   "y": 0.9649,
+   "grupo": 4,
+   "titulo": "Analista Calidad Faenadora San Vicente",
+   "area": "qa"
+  },
+  {
+   "id": "getonboard-5f6123f87e2afc",
+   "x": 0.6358,
+   "y": 0.1887,
+   "grupo": 8,
+   "titulo": "Machine Learning Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-47c4b09aa184fc",
+   "x": 0.4257,
+   "y": 0.9878,
+   "grupo": 4,
+   "titulo": "Actuario Senior",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-35bd32dfeb6e95",
+   "x": 0.6695,
+   "y": 0.5637,
+   "grupo": 7,
+   "titulo": "DevSecOps Senior",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-20624c8dd5d928",
+   "x": 0.246,
+   "y": 0.3644,
+   "grupo": 3,
+   "titulo": "Software Engineer Full-Stack Developer (Mobile)",
+   "area": "fullstack"
+  },
+  {
+   "id": "arbeitnow-ada777d64a49c8",
+   "x": 0.5488,
+   "y": 0.3115,
+   "grupo": 2,
+   "titulo": "Senior Robotics Software Engineer - Autonomy Architecture",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-8e968099b17416",
+   "x": 0.6174,
+   "y": 0.1517,
+   "grupo": 8,
+   "titulo": "Technical Marketing Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-844cad243ccccd",
+   "x": 0.5625,
+   "y": 0.2037,
+   "grupo": 2,
+   "titulo": "Senior Reinforcement Learning Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-6a3d90dc5a0517",
+   "x": 0.7313,
+   "y": 0.5289,
+   "grupo": 7,
+   "titulo": "Data & ML Ops Lead",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-43ad1f8954e629",
+   "x": 0.5625,
+   "y": 0.1667,
+   "grupo": 8,
+   "titulo": "Senior Machine Learning Engineer - Sim2Real & Machine Modeling",
+   "area": "datos"
+  },
+  {
+   "id": "arbeitnow-217fb47860113d",
+   "x": 0.3775,
+   "y": 0.6553,
+   "grupo": 0,
+   "titulo": "Embedded Electrical Engineer - SoM",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-1df92ee76b6648",
+   "x": 0.3784,
+   "y": 0.6868,
+   "grupo": 0,
+   "titulo": "Senior Electrical Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-0ff94fce10b908",
+   "x": 0.5503,
+   "y": 0.652,
+   "grupo": 7,
+   "titulo": "Senior Embedded Linux Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-0956095a6cfd24",
+   "x": 0.3818,
+   "y": 0.6786,
+   "grupo": 0,
+   "titulo": "Senior Power Electronics Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "remotive-4645d14f4f1eb5",
+   "x": 0.3316,
+   "y": 0.4298,
+   "grupo": 2,
+   "titulo": "Senior back-end Engineer",
+   "area": "backend"
+  },
+  {
+   "id": "getonboard-c04020de49ec3b",
+   "x": 0.1375,
+   "y": 0.3872,
+   "grupo": 3,
+   "titulo": "Front-end (Angular Flutter)",
+   "area": "movil"
+  },
+  {
+   "id": "getonboard-ab09124c92f969",
+   "x": 0.4023,
+   "y": 0.4742,
+   "grupo": 2,
+   "titulo": "DevOps Engineer",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-aaaa92960d6aa3",
+   "x": 0.8442,
+   "y": 0.4672,
+   "grupo": 1,
+   "titulo": "Senior Data Analyst",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-6648db700b35dd",
+   "x": 0.67,
+   "y": 0.6441,
+   "grupo": 7,
+   "titulo": "Cloud Architect",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-5abb425850fb28",
+   "x": 0.421,
+   "y": 1.0,
+   "grupo": 4,
+   "titulo": "Senior Outsystems QA con Inglés y Español",
+   "area": "qa"
+  },
+  {
+   "id": "arbeitnow-f2b541e98e6c09",
+   "x": 0.2832,
+   "y": 0.6729,
+   "grupo": 0,
+   "titulo": "Supplier Quality Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "arbeitnow-8e4414190109a9",
+   "x": 0.3296,
+   "y": 0.4759,
+   "grupo": 2,
+   "titulo": "Senior Software Engineer, Infrastructure",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-fd9e9ad2953729",
+   "x": 0.4283,
+   "y": 0.1271,
+   "grupo": 8,
+   "titulo": "SEO & AI Search Manager",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-e27c5b1bd7f292",
+   "x": 0.847,
+   "y": 0.5205,
+   "grupo": 1,
+   "titulo": "Arquitecto/a de Datos AWS",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-994ddb54a4e076",
+   "x": 0.4427,
+   "y": 0.0991,
+   "grupo": 8,
+   "titulo": "Business Analyst with AI Experience",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-47d02ce711bf6e",
+   "x": 0.457,
+   "y": 0.2229,
+   "grupo": 8,
+   "titulo": "AI Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-29b3d5c522de48",
+   "x": 0.6403,
+   "y": 0.6328,
+   "grupo": 7,
+   "titulo": "Cloud DevOps Engineer AWS",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-8a5318d649f14a",
+   "x": 0.5444,
+   "y": 0.7788,
+   "grupo": 5,
+   "titulo": "Soporte de Redes y Telecomunicaciones Tarapaca",
+   "area": "soporte"
+  },
+  {
+   "id": "getonboard-721f811830dd44",
+   "x": 0.9959,
+   "y": 0.5773,
+   "grupo": 7,
+   "titulo": "Desarrollador Automatizador",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "getonboard-3b1b86688b418c",
+   "x": 0.5645,
+   "y": 0.8322,
+   "grupo": 5,
+   "titulo": "Especialista de Seguridad Informática",
+   "area": "seguridad"
+  },
+  {
+   "id": "getonboard-2ad182d05ab052",
+   "x": 0.4578,
+   "y": 0.7306,
+   "grupo": 0,
+   "titulo": "Ingeniero Gobierno de Datos",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-27fd58f12f2e72",
+   "x": 0.1566,
+   "y": 0.4023,
+   "grupo": 3,
+   "titulo": "Desarrollador Front-end / Mobile",
+   "area": "movil"
+  },
+  {
+   "id": "getonboard-b39c916d97618b",
+   "x": 0.108,
+   "y": 0.6034,
+   "grupo": 6,
+   "titulo": "Flutter Mobile Developer",
+   "area": "movil"
+  },
+  {
+   "id": "getonboard-71f3eff2df06bf",
+   "x": 0.1751,
+   "y": 0.8843,
+   "grupo": 4,
+   "titulo": "Business Analytics – Salesforce & CRM",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-0a3c9a0436aa97",
+   "x": 0.966,
+   "y": 0.5097,
+   "grupo": 1,
+   "titulo": "QA Engineer",
+   "area": "qa"
+  },
+  {
+   "id": "getonboard-541542a2b545aa",
+   "x": 0.2198,
+   "y": 0.3353,
+   "grupo": 3,
+   "titulo": "React Native Mobile Engineer (Senior)",
+   "area": "movil"
+  },
+  {
+   "id": "getonboard-3d0efa386ea913",
+   "x": 0.8979,
+   "y": 0.4838,
+   "grupo": 1,
+   "titulo": "Analista Monitoreo Transaccional (Junior)",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-073ad024271495",
+   "x": 0.8105,
+   "y": 0.3716,
+   "grupo": 1,
+   "titulo": "Senior Data Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-01490ac1bf08e6",
+   "x": 0.5928,
+   "y": 0.6611,
+   "grupo": 7,
+   "titulo": "Senior AWS IoT Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "getonboard-b99cbe069de956",
+   "x": 0.5499,
+   "y": 0.1022,
+   "grupo": 8,
+   "titulo": "Líder Desarrollo Tecnológico",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-966e3ddf54263c",
+   "x": 0.0204,
+   "y": 0.5375,
+   "grupo": 6,
+   "titulo": "Senior iOS Developer",
+   "area": "movil"
+  },
+  {
+   "id": "getonboard-75333333e86c7d",
+   "x": 0.4632,
+   "y": 0.1817,
+   "grupo": 8,
+   "titulo": "AI Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-ebb0ae0ebfe5f9",
+   "x": 0.5999,
+   "y": 0.7985,
+   "grupo": 5,
+   "titulo": "Digital Operational Resilience Manager",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-9670c39f610ea5",
+   "x": 0.7293,
+   "y": 0.1171,
+   "grupo": 2,
+   "titulo": "Ingeniero de Estudios Actuariales",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "getonboard-8974cfefce640e",
+   "x": 0.4022,
+   "y": 0.2082,
+   "grupo": 8,
+   "titulo": "Senior Agentic AI Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-7c1e2101d6886d",
+   "x": 0.9267,
+   "y": 0.4516,
+   "grupo": 1,
+   "titulo": "Analista de Control Siniestros Masivos",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-666f7517fe3f03",
+   "x": 0.6973,
+   "y": 0.3822,
+   "grupo": 1,
+   "titulo": "Actuario Senior Pricing",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-29c10abc2d4c7c",
+   "x": 0.9411,
+   "y": 0.3396,
+   "grupo": 1,
+   "titulo": "BI Engineer / Data Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-26a71ce1ac958b",
+   "x": 0.545,
+   "y": 0.4478,
+   "grupo": 2,
+   "titulo": "Ingeniero(a) de Desarrollo IA y Plataforma",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-d0127029ca0de5",
+   "x": 0.1952,
+   "y": 0.8759,
+   "grupo": 4,
+   "titulo": "CPQ Analyst",
+   "area": "otra"
+  },
+  {
+   "id": "remotive-41f5a60cbda32b",
+   "x": 0.2449,
+   "y": 0.4753,
+   "grupo": 3,
+   "titulo": "Senior Shopify Developer",
+   "area": "fullstack"
+  },
+  {
+   "id": "getonboard-c9bea3816cc1f0",
+   "x": 0.7438,
+   "y": 0.7305,
+   "grupo": 7,
+   "titulo": "Sr. Java Platform Engineer",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-6a587168b99229",
+   "x": 0.8083,
+   "y": 0.3085,
+   "grupo": 1,
+   "titulo": "Data Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-15193ad110f347",
+   "x": 0.5771,
+   "y": 0.4706,
+   "grupo": 2,
+   "titulo": "SDET + Python + Playwright + Document Processing (Xbrl)",
+   "area": "qa"
+  },
+  {
+   "id": "getonboard-bf2c53b12c8aa8",
+   "x": 0.5767,
+   "y": 0.5541,
+   "grupo": 7,
+   "titulo": "Senior DevOps Engineer",
+   "area": "devops"
+  },
+  {
+   "id": "remotive-df60e779ee5e78",
+   "x": 0.2867,
+   "y": 0.5097,
+   "grupo": 4,
+   "titulo": "Senior Independent Software Developer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "remotive-502e8a4a82f8c9",
+   "x": 0.4437,
+   "y": 0.1425,
+   "grupo": 8,
+   "titulo": "Senior Independent AI Engineer / Architect",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-dd9abd4dabd8cf",
+   "x": 0.8833,
+   "y": 0.3837,
+   "grupo": 1,
+   "titulo": "Ingeniero de Datos AWS",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-8f9890f2bfa88c",
+   "x": 0.6391,
+   "y": 0.3763,
+   "grupo": 2,
+   "titulo": "Web & App Developer (Python/Flutter)",
+   "area": "movil"
+  },
+  {
+   "id": "getonboard-68dce06aad633f",
+   "x": 0.24,
+   "y": 0.8469,
+   "grupo": 4,
+   "titulo": "Business Analyst Junior / Analista de Procesos",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-3c59cab15d2800",
+   "x": 0.7988,
+   "y": 0.3222,
+   "grupo": 1,
+   "titulo": "Data Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-cd7a5169196c31",
+   "x": 0.8485,
+   "y": 0.5369,
+   "grupo": 1,
+   "titulo": "DBA Oracle Middle",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-a1774ef07857f3",
+   "x": 0.4996,
+   "y": 0.966,
+   "grupo": 4,
+   "titulo": "Jefe Aseguramiento Calidad/Planta Lo Miranda",
+   "area": "qa"
+  },
+  {
+   "id": "getonboard-5f7e3e2a15c5bc",
+   "x": 0.7418,
+   "y": 0.5263,
+   "grupo": 7,
+   "titulo": "Data Engineer – AWS (Lakehouse)",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-52b892edb9dc74",
+   "x": 0.421,
+   "y": 0.265,
+   "grupo": 8,
+   "titulo": "Full-Stack Developer — AI Voice Agents",
+   "area": "fullstack"
+  },
+  {
+   "id": "getonboard-25ffa679b0ed65",
+   "x": 0.2728,
+   "y": 0.3736,
+   "grupo": 3,
+   "titulo": "SDET (Software Development Engineer in Test)",
+   "area": "qa"
+  },
+  {
+   "id": "remotive-c94b774e64a3ab",
+   "x": 0.2377,
+   "y": 0.4162,
+   "grupo": 3,
+   "titulo": "Tech Lead Full-Stack Rails Engineer",
+   "area": "fullstack"
+  },
+  {
+   "id": "getonboard-21c98c0acbc557",
+   "x": 0.1366,
+   "y": 0.7413,
+   "grupo": 4,
+   "titulo": "QA Funcional – Web & Mobile",
+   "area": "movil"
+  },
+  {
+   "id": "getonboard-e4305a2c0ca9d4",
+   "x": 0.8874,
+   "y": 0.3517,
+   "grupo": 1,
+   "titulo": "Ingeniero de Calidad de Datos y Métricas",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-bc27af8939b149",
+   "x": 0.9971,
+   "y": 0.4972,
+   "grupo": 3,
+   "titulo": "Ingeniero QA Automatizador",
+   "area": "qa"
+  },
+  {
+   "id": "getonboard-8241513b0074ca",
+   "x": 0.8141,
+   "y": 0.3294,
+   "grupo": 1,
+   "titulo": "Data Scientist / IA Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-47a00de36bc9af",
+   "x": 0.646,
+   "y": 0.439,
+   "grupo": 2,
+   "titulo": "QA Funcional Senior Microsoft Dynamics 365 (LATAM)",
+   "area": "qa"
+  },
+  {
+   "id": "getonboard-2ff728950a8d94",
+   "x": 0.6409,
+   "y": 0.6548,
+   "grupo": 7,
+   "titulo": "Ingeniero Infraestructura IT/Ot Onpremise & Cloud",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-081fca51719ef8",
+   "x": 0.7621,
+   "y": 0.3264,
+   "grupo": 1,
+   "titulo": "Head of Data Management",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-4b261439d39bc3",
+   "x": 0.826,
+   "y": 0.4735,
+   "grupo": 1,
+   "titulo": "Data Engineer Semi Senior – AWS & Data Governance",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-64e37885431f52",
+   "x": 0.9624,
+   "y": 0.3931,
+   "grupo": 1,
+   "titulo": "Business Analyst",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-1ca80b12e55626",
+   "x": 0.0703,
+   "y": 0.657,
+   "grupo": 4,
+   "titulo": "Field Validation Engineer",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "getonboard-09be73e68bbacd",
+   "x": 0.4511,
+   "y": 0.9705,
+   "grupo": 4,
+   "titulo": "Especialista en Metadatos",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-04873152d51be5",
+   "x": 0.7755,
+   "y": 0.2191,
+   "grupo": 1,
+   "titulo": "Data Scientist – GCP",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-01a9c0721b2b05",
+   "x": 0.6663,
+   "y": 0.6166,
+   "grupo": 7,
+   "titulo": "Ingeniero Cloud AWS",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-aadfecc16ea555",
+   "x": 0.2836,
+   "y": 0.4826,
+   "grupo": 3,
+   "titulo": "Senior WordPress Maintenance & Deployment Engineer",
+   "area": "fullstack"
+  },
+  {
+   "id": "getonboard-fd459dd6d1ddfe",
+   "x": 0.7594,
+   "y": 0.6123,
+   "grupo": 7,
+   "titulo": "Senior Cloud Engineer",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-954dcdfed3c070",
+   "x": 0.8716,
+   "y": 0.2811,
+   "grupo": 2,
+   "titulo": "Databricks Engineer (Tax & Audit)",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "getonboard-7c283ad0419817",
+   "x": 0.7334,
+   "y": 0.3073,
+   "grupo": 1,
+   "titulo": "Data Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-feb43ff70d5189",
+   "x": 0.197,
+   "y": 0.4059,
+   "grupo": 3,
+   "titulo": "Data Layer Developer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-fcc7c551144139",
+   "x": 0.9454,
+   "y": 0.3144,
+   "grupo": 1,
+   "titulo": "Data Architect (Microsoft Fabric)",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-f6ffc3cf77e7e6",
+   "x": 0.2617,
+   "y": 0.457,
+   "grupo": 3,
+   "titulo": "Senior Adobe Analytics & Implementation Developer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-c13071edad36ac",
+   "x": 0.9311,
+   "y": 0.3236,
+   "grupo": 1,
+   "titulo": "Sr Data Engineer (Microsoft Fabric, Power BI, and Purview)",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-67524b407bc53f",
+   "x": 0.4359,
+   "y": 0.2308,
+   "grupo": 8,
+   "titulo": "Full-Stack AI Engineer (GenAI / Agentic AI)",
+   "area": "fullstack"
+  },
+  {
+   "id": "getonboard-3e47a748d8f338",
+   "x": 0.8529,
+   "y": 0.5116,
+   "grupo": 1,
+   "titulo": "Tech Lead IAM / Iga – Gestión de Identidades y Accesos",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "getonboard-dd357f91db6aa8",
+   "x": 0.265,
+   "y": 0.7527,
+   "grupo": 0,
+   "titulo": "Analista de Control Interno y Cumplimiento Sox",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-c757c4585409f7",
+   "x": 0.2322,
+   "y": 0.8739,
+   "grupo": 4,
+   "titulo": "Product Business Analyst",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-bcb04bf9f0c042",
+   "x": 0.8677,
+   "y": 0.3209,
+   "grupo": 1,
+   "titulo": "Ingeniero/a de Integración y Seguridad de Datos",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-9dd5df8d020c08",
+   "x": 0.6385,
+   "y": 0.6179,
+   "grupo": 7,
+   "titulo": "Ingeniero/a DevOps Cloud GCP/aWS",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-52b59fa99c33d9",
+   "x": 0.9419,
+   "y": 0.4934,
+   "grupo": 1,
+   "titulo": "QA Funcional / Tester",
+   "area": "qa"
+  },
+  {
+   "id": "getonboard-38d7bb2c7f2377",
+   "x": 0.8586,
+   "y": 0.319,
+   "grupo": 1,
+   "titulo": "Data Engineer Gobierno y Seguridad",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-ee57b179b6c934",
+   "x": 0.9425,
+   "y": 0.5288,
+   "grupo": 1,
+   "titulo": "Especialista QA Senior LATAM",
+   "area": "qa"
+  },
+  {
+   "id": "getonboard-5af1c1ed513206",
+   "x": 0.5506,
+   "y": 0.7678,
+   "grupo": 5,
+   "titulo": "Analista Infraestructura TI Usuarios",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-c3f7d2b8508896",
+   "x": 0.5856,
+   "y": 0.8668,
+   "grupo": 5,
+   "titulo": "Ingeniero de Seguridad Aplicativa",
+   "area": "seguridad"
+  },
+  {
+   "id": "getonboard-760880d241f75f",
+   "x": 0.7672,
+   "y": 0.6132,
+   "grupo": 1,
+   "titulo": "Cloud Engineer Mid/Sr",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-375713047955bd",
+   "x": 1.0,
+   "y": 0.5611,
+   "grupo": 3,
+   "titulo": "QA Técnico",
+   "area": "qa"
+  },
+  {
+   "id": "getonboard-1dce5fda0ce763",
+   "x": 0.6154,
+   "y": 0.8433,
+   "grupo": 5,
+   "titulo": "Cybersecurity Lead",
+   "area": "seguridad"
+  },
+  {
+   "id": "getonboard-851acd3c5698ab",
+   "x": 0.7991,
+   "y": 0.371,
+   "grupo": 1,
+   "titulo": "Senior Data Engineer (Databricks)",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-19b6f21432964e",
+   "x": 0.5744,
+   "y": 0.8009,
+   "grupo": 5,
+   "titulo": "Jefe de Infraestructura y Ciberseguridad",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-f9dc820b791fda",
+   "x": 0.9946,
+   "y": 0.5015,
+   "grupo": 1,
+   "titulo": "Ingeniero QA Automatizador",
+   "area": "qa"
+  },
+  {
+   "id": "getonboard-62b711bfa383ee",
+   "x": 0.5651,
+   "y": 0.5882,
+   "grupo": 7,
+   "titulo": "Consultor de DevOps",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-4b8ecc4974e5c0",
+   "x": 0.0194,
+   "y": 0.5519,
+   "grupo": 6,
+   "titulo": "Desarrollador(a) iOS Senior",
+   "area": "movil"
+  },
+  {
+   "id": "getonboard-4ae10db24b770e",
+   "x": 0.7742,
+   "y": 0.2,
+   "grupo": 8,
+   "titulo": "Ingeniero ML / Data Scientist",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-1b80d494c5274a",
+   "x": 0.0636,
+   "y": 0.5954,
+   "grupo": 6,
+   "titulo": "Desarrollador(a) Android Senior",
+   "area": "movil"
+  },
+  {
+   "id": "getonboard-830c4b2503babf",
+   "x": 0.7638,
+   "y": 0.4839,
+   "grupo": 0,
+   "titulo": "Engineering Manager, Data Acquisition Livecheck",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-ef34ccab235e61",
+   "x": 0.4735,
+   "y": 0.118,
+   "grupo": 8,
+   "titulo": "Especialista en Adopción de IA (Lima)",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-137c9ee2c1048e",
+   "x": 0.7073,
+   "y": 0.3135,
+   "grupo": 1,
+   "titulo": "Científico de Datos",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-fb22ab7430a708",
+   "x": 0.9691,
+   "y": 0.5766,
+   "grupo": 7,
+   "titulo": "QA Engineer",
+   "area": "qa"
+  },
+  {
+   "id": "getonboard-ae19b74fd3ebcc",
+   "x": 0.4823,
+   "y": 0.2283,
+   "grupo": 8,
+   "titulo": "Back-end AI Engineer Python / LLM Orchestration",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-8e33897c3023e5",
+   "x": 0.8089,
+   "y": 0.2285,
+   "grupo": 1,
+   "titulo": "Cientista de Datos",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-4d70de8e8ff874",
+   "x": 0.9517,
+   "y": 0.533,
+   "grupo": 1,
+   "titulo": "QA Engineer Semi Senior",
+   "area": "qa"
+  },
+  {
+   "id": "getonboard-b5644b2f5f97cd",
+   "x": 0.8695,
+   "y": 0.3528,
+   "grupo": 1,
+   "titulo": "Ingeniero de Datos y Analítica",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-68c8a2b5335191",
+   "x": 0.5867,
+   "y": 0.6007,
+   "grupo": 7,
+   "titulo": "Sr. DevOps & Infrastructure Consultant",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-116018fa34b30b",
+   "x": 0.7756,
+   "y": 0.5414,
+   "grupo": 7,
+   "titulo": "Arquitecto de Datos",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-ca05c9c8f91721",
+   "x": 0.7309,
+   "y": 0.4768,
+   "grupo": 7,
+   "titulo": "Senior Data Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-e7bc71eabdacfb",
+   "x": 0.7368,
+   "y": 0.267,
+   "grupo": 1,
+   "titulo": "Data Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-4fc0102d280210",
+   "x": 0.9565,
+   "y": 0.3696,
+   "grupo": 1,
+   "titulo": "Senior Business Analyst",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-16619244664133",
+   "x": 0.7772,
+   "y": 0.2353,
+   "grupo": 1,
+   "titulo": "Data Scientist",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-4c07e04ad93240",
+   "x": 0.7751,
+   "y": 0.6041,
+   "grupo": 1,
+   "titulo": "Senior Cloud Data Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-e680c8dfa21153",
+   "x": 0.9712,
+   "y": 0.5701,
+   "grupo": 7,
+   "titulo": "QA Program Lead",
+   "area": "qa"
+  },
+  {
+   "id": "getonboard-77ab3e0c26634b",
+   "x": 0.8344,
+   "y": 0.2667,
+   "grupo": 2,
+   "titulo": "Python Engineer & ML Infrastructure",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-ca76e97e109478",
+   "x": 0.5614,
+   "y": 0.6562,
+   "grupo": 7,
+   "titulo": "Senior Linux & Network Platform Engineer",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-43f3dcfdea4005",
+   "x": 0.7904,
+   "y": 0.5519,
+   "grupo": 1,
+   "titulo": "Analista de Accesos e Identidades",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-4117befef2b37e",
+   "x": 0.8197,
+   "y": 0.4005,
+   "grupo": 1,
+   "titulo": "Data Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-b9e1862f497d81",
+   "x": 0.1353,
+   "y": 0.7398,
+   "grupo": 4,
+   "titulo": "QA Automation (Mobile)",
+   "area": "movil"
+  },
+  {
+   "id": "getonboard-6aeb4ffae4d32a",
+   "x": 0.627,
+   "y": 0.5778,
+   "grupo": 7,
+   "titulo": "Ingeniero DevOps Junior",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-2be637404e0e93",
+   "x": 0.3697,
+   "y": 0.2876,
+   "grupo": 2,
+   "titulo": "Senior Forward Deployed AI Engineer (Anthropic)",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-e544c9e9e5ac07",
+   "x": 0.8631,
+   "y": 0.3792,
+   "grupo": 1,
+   "titulo": "Ingeniero/a de Datos | Big Data & AWS",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-b52c71ad3c6977",
+   "x": 0.6494,
+   "y": 0.6252,
+   "grupo": 7,
+   "titulo": "Ingeniero/a Cloud",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-4d58ed3bf95f79",
+   "x": 0.4904,
+   "y": 0.1838,
+   "grupo": 8,
+   "titulo": "Senior AI Research Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-31e08d115e88fe",
+   "x": 0.8547,
+   "y": 0.3789,
+   "grupo": 1,
+   "titulo": "Ingeniero/a de Datos | Big Data & Cloud",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-d6f38017dded40",
+   "x": 0.3752,
+   "y": 0.2783,
+   "grupo": 2,
+   "titulo": "Senior Forward Deployed AI Engineer (Openai)",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-c7a2817fdbd589",
+   "x": 0.5755,
+   "y": 0.574,
+   "grupo": 7,
+   "titulo": "DevSecOps Engineer Senior",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "getonboard-bb46d1daf96791",
+   "x": 0.3569,
+   "y": 0.279,
+   "grupo": 2,
+   "titulo": "Senior Forward Deployed AI Engineer (Gemini Enterprise)",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-a2d5b18be0c2b3",
+   "x": 0.6337,
+   "y": 0.6001,
+   "grupo": 7,
+   "titulo": "DevOps Azure",
+   "area": "devops"
+  },
+  {
+   "id": "getonboard-3f490fbb491092",
+   "x": 0.3681,
+   "y": 0.3025,
+   "grupo": 2,
+   "titulo": "Senior AI & Agentic Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-6f835746652980",
+   "x": 0.5555,
+   "y": 0.4965,
+   "grupo": 2,
+   "titulo": "Analista de Observabilidad y Operaciones TI",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-4817a49b08ce07",
+   "x": 0.914,
+   "y": 0.4759,
+   "grupo": 1,
+   "titulo": "Analista Operacional",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-195aa7190b7df1",
+   "x": 0.83,
+   "y": 0.3138,
+   "grupo": 1,
+   "titulo": "Especialista en Big Data",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-87eec6cf33ce73",
+   "x": 0.458,
+   "y": 0.7273,
+   "grupo": 0,
+   "titulo": "Ingeniero/a de Procesos TI (Presencial)",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "getonboard-a95a96142260a7",
+   "x": 0.9406,
+   "y": 0.3549,
+   "grupo": 1,
+   "titulo": "Analista BI / Data Analyst",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-821eaf4294b0fa",
+   "x": 0.5663,
+   "y": 0.8791,
+   "grupo": 5,
+   "titulo": "Analista de Seguridad de la Información",
+   "area": "seguridad"
+  },
+  {
+   "id": "getonboard-3a50e7b5de2235",
+   "x": 0.4598,
+   "y": 0.1031,
+   "grupo": 8,
+   "titulo": "AI Sales Specialist",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-5f81b980178d4e",
+   "x": 0.5672,
+   "y": 0.8157,
+   "grupo": 5,
+   "titulo": "Administrador de TI y Ciberseguridad",
+   "area": "seguridad"
+  },
+  {
+   "id": "getonboard-360c837d993447",
+   "x": 0.1736,
+   "y": 0.3849,
+   "grupo": 3,
+   "titulo": "Desarrollador/a Full-Stack Node.js/Flutter",
+   "area": "fullstack"
+  },
+  {
+   "id": "getonboard-2694f997243aac",
+   "x": 0.3988,
+   "y": 0.471,
+   "grupo": 2,
+   "titulo": "DevOps Engineer & Full-Stack Developer",
+   "area": "fullstack"
+  },
+  {
+   "id": "getonboard-6fc388af1b552a",
+   "x": 0.7341,
+   "y": 0.3673,
+   "grupo": 1,
+   "titulo": "Senior Analytics Consultant",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-848895564ed9ce",
+   "x": 0.7301,
+   "y": 0.1167,
+   "grupo": 2,
+   "titulo": "Ingeniero(a) de Estudios Actuariales",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "getonboard-ff79165ee725e9",
+   "x": 0.4459,
+   "y": 0.1974,
+   "grupo": 8,
+   "titulo": "IA Engineer RAG & Generative AI",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-3cf2f5b717d349",
+   "x": 0.8813,
+   "y": 0.4026,
+   "grupo": 1,
+   "titulo": "Ingeniero(a) de Datos Semi Senior",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-686af64e11bd6f",
+   "x": 0.9706,
+   "y": 0.3245,
+   "grupo": 1,
+   "titulo": "Desarrollador BI Microsoft",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-532d1dc6066c81",
+   "x": 0.6097,
+   "y": 0.1761,
+   "grupo": 8,
+   "titulo": "Machine Learning Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-c55c3b148ffccd",
+   "x": 0.4404,
+   "y": 0.6015,
+   "grupo": 0,
+   "titulo": "Práctica de Ingeniería Civil Industrial para área de Riesgos",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-84eaf0352107b8",
+   "x": 0.8403,
+   "y": 0.3526,
+   "grupo": 1,
+   "titulo": "Arquitecto de Datos",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-4e9741ade62118",
+   "x": 0.2478,
+   "y": 0.3418,
+   "grupo": 3,
+   "titulo": "Ingeniero(a) de Software React Native",
+   "area": "movil"
+  },
+  {
+   "id": "getonboard-deb37c730c7990",
+   "x": 0.6556,
+   "y": 0.1886,
+   "grupo": 8,
+   "titulo": "Machine Learning Engineer",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-f156dfb1b5888d",
+   "x": 0.135,
+   "y": 0.595,
+   "grupo": 4,
+   "titulo": "Vibe Coder in Residence — Full Time",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-5aa26d2828002d",
+   "x": 0.8116,
+   "y": 0.2764,
+   "grupo": 1,
+   "titulo": "Data Engineer (ML & LLM Focus)",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-853b2ea0450862",
+   "x": 0.4518,
+   "y": 0.2109,
+   "grupo": 8,
+   "titulo": "AI Engineer IA Generativa",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-8b62dae776816c",
+   "x": 0.9036,
+   "y": 0.3878,
+   "grupo": 2,
+   "titulo": "Ingeniero/a de Datos AWS",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-1fa8e80006c995",
+   "x": 0.5114,
+   "y": 0.1656,
+   "grupo": 8,
+   "titulo": "Subgerente de Inteligencia Artificial",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-4103b1882b5d0e",
+   "x": 0.867,
+   "y": 0.399,
+   "grupo": 1,
+   "titulo": "Ingeniero(a) de Datos",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-0cfb76c0e804a2",
+   "x": 0.5019,
+   "y": 0.1959,
+   "grupo": 8,
+   "titulo": "Senior AI Data Scientist (US Team)",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-1e110239556f8f",
+   "x": 0.6432,
+   "y": 0.8143,
+   "grupo": 5,
+   "titulo": "Security Software Engineer – FinTech",
+   "area": "seguridad"
+  },
+  {
+   "id": "getonboard-328852f8802007",
+   "x": 0.7761,
+   "y": 0.2769,
+   "grupo": 1,
+   "titulo": "Senior Data Scientist – GenAI & RAG (LATAM)",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-ff5689137262b5",
+   "x": 0.1696,
+   "y": 0.4236,
+   "grupo": 3,
+   "titulo": "Desarrollador Full-Stack Mobile & Web",
+   "area": "fullstack"
+  },
+  {
+   "id": "getonboard-d2b42f8b7fe142",
+   "x": 0.46,
+   "y": 0.12,
+   "grupo": 8,
+   "titulo": "AI Adoption & Platform Specialist",
+   "area": "datos"
+  },
+  {
+   "id": "getonboard-efad6ecfd66bec",
+   "x": 0.5189,
+   "y": 0.1718,
+   "grupo": 8,
+   "titulo": "Ingeniero Junior en Inteligencia Artificial",
+   "area": "desarrollo general"
+  },
+  {
+   "id": "getonboard-91e7c62bacc469",
+   "x": 0.161,
+   "y": 0.3877,
+   "grupo": 3,
+   "titulo": "Desarrollador/a Full-Stack (Angular/Ionic) LATAM",
+   "area": "fullstack"
+  },
+  {
+   "id": "getonboard-39dba7f5710b33",
+   "x": 0.6665,
+   "y": 0.8421,
+   "grupo": 5,
+   "titulo": "Ethical Hacker / Pentester",
+   "area": "seguridad"
+  },
+  {
+   "id": "getonboard-b899f0efc9621d",
+   "x": 0.5886,
+   "y": 0.864,
+   "grupo": 5,
+   "titulo": "Ingeniero de Seguridad en Proyectos",
+   "area": "seguridad"
+  },
+  {
+   "id": "getonboard-e0a4a1d312ce0b",
+   "x": 0.5823,
+   "y": 0.8193,
+   "grupo": 5,
+   "titulo": "Ingeniero de Ciberseguridad",
+   "area": "seguridad"
+  },
+  {
+   "id": "getonboard-e2915cf8d5d2f2",
+   "x": 0.073,
+   "y": 0.5937,
+   "grupo": 6,
+   "titulo": "Android Developer Semi Senior",
+   "area": "movil"
+  },
+  {
+   "id": "getonboard-0481e784772a2b",
+   "x": 0.0134,
+   "y": 0.549,
+   "grupo": 6,
+   "titulo": "Desarrollador iOS Semi Senior",
+   "area": "movil"
+  },
+  {
+   "id": "getonboard-8625e91cac644b",
+   "x": 0.5802,
+   "y": 0.9086,
+   "grupo": 5,
+   "titulo": "Analista de Seguridad de la Información Junior",
+   "area": "seguridad"
+  },
+  {
+   "id": "getonboard-1620ee673601d1",
+   "x": 0.5465,
+   "y": 0.8199,
+   "grupo": 5,
+   "titulo": "Auditor IT Senior / Cyber Audit",
+   "area": "otra"
+  },
+  {
+   "id": "getonboard-b23999968fb462",
+   "x": 0.5797,
+   "y": 0.9101,
+   "grupo": 5,
+   "titulo": "Analista de Seguridad de la Información Junior",
+   "area": "seguridad"
+  }
+ ],
+ "proyeccion": "t-SNE (2 dimensiones) de los embeddings del perfil (384 dimensiones)"
+}

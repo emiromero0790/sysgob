@@ -2,38 +2,50 @@
   "corte": 10,
   "embeddings": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
   "documentos": 467,
-  "consultas_evaluadas": 13,
+  "consultas_evaluadas": 27,
   "consultas_omitidas": [
     "java spring junior"
   ],
   "promedio": {
+    "rerank": {
+      "precision": 0.5593,
+      "recall": 0.2234,
+      "map": 0.4043,
+      "ndcg": 0.584
+    },
     "hibrido": {
-      "precision": 0.3385,
-      "recall": 0.1532,
-      "map": 0.2393,
-      "ndcg": 0.3527
+      "precision": 0.5593,
+      "recall": 0.2154,
+      "map": 0.3971,
+      "ndcg": 0.5651
     },
     "semantico": {
-      "precision": 0.3,
-      "recall": 0.1457,
-      "map": 0.2266,
-      "ndcg": 0.3338
+      "precision": 0.4037,
+      "recall": 0.1718,
+      "map": 0.2739,
+      "ndcg": 0.4389
     },
     "lexico": {
-      "precision": 0.2769,
-      "recall": 0.0983,
-      "map": 0.1755,
-      "ndcg": 0.298
+      "precision": 0.5259,
+      "recall": 0.1924,
+      "map": 0.3648,
+      "ndcg": 0.5452
     }
   },
   "detalle": [
     {
       "consulta": "programador de servicios web y APIs",
       "relevantes": 20,
+      "rerank": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "map": 0.0492,
+        "ndcg": 0.0
+      },
       "hibrido": {
         "precision": 0.0,
         "recall": 0.0,
-        "map": 0.0521,
+        "map": 0.0492,
         "ndcg": 0.0
       },
       "semantico": {
@@ -45,13 +57,19 @@
       "lexico": {
         "precision": 0.0,
         "recall": 0.0,
-        "map": 0.0225,
+        "map": 0.0275,
         "ndcg": 0.0
       }
     },
     {
       "consulta": "prácticas profesionales de desarrollo web",
       "relevantes": 2,
+      "rerank": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "map": 0.0076,
+        "ndcg": 0.0
+      },
       "hibrido": {
         "precision": 0.0,
         "recall": 0.0,
@@ -74,11 +92,17 @@
     {
       "consulta": "trabajo desde casa creando aplicaciones para celulares",
       "relevantes": 10,
+      "rerank": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "map": 0.5104,
+        "ndcg": 0.611
+      },
       "hibrido": {
-        "precision": 0.4,
-        "recall": 0.4,
-        "map": 0.2377,
-        "ndcg": 0.2848
+        "precision": 0.1,
+        "recall": 0.1,
+        "map": 0.1818,
+        "ndcg": 0.0636
       },
       "semantico": {
         "precision": 0.6,
@@ -89,17 +113,23 @@
       "lexico": {
         "precision": 0.0,
         "recall": 0.0,
-        "map": 0.1298,
+        "map": 0.0986,
         "ndcg": 0.0
       }
     },
     {
       "consulta": "puesto para recién egresado en análisis de información y reportes",
       "relevantes": 8,
+      "rerank": {
+        "precision": 0.1,
+        "recall": 0.125,
+        "map": 0.055,
+        "ndcg": 0.0798
+      },
       "hibrido": {
         "precision": 0.0,
         "recall": 0.0,
-        "map": 0.0278,
+        "map": 0.0389,
         "ndcg": 0.0
       },
       "semantico": {
@@ -111,18 +141,24 @@
       "lexico": {
         "precision": 0.0,
         "recall": 0.0,
-        "map": 0.0023,
+        "map": 0.0107,
         "ndcg": 0.0
       }
     },
     {
       "consulta": "automatización de despliegues e infraestructura en la nube",
       "relevantes": 46,
+      "rerank": {
+        "precision": 0.8,
+        "recall": 0.1739,
+        "map": 0.3673,
+        "ndcg": 0.8553
+      },
       "hibrido": {
         "precision": 0.8,
         "recall": 0.1739,
-        "map": 0.3767,
-        "ndcg": 0.863
+        "map": 0.3688,
+        "ndcg": 0.8604
       },
       "semantico": {
         "precision": 0.6,
@@ -133,13 +169,19 @@
       "lexico": {
         "precision": 0.8,
         "recall": 0.1739,
-        "map": 0.2695,
-        "ndcg": 0.863
+        "map": 0.2608,
+        "ndcg": 0.8604
       }
     },
     {
       "consulta": "maquetación de páginas e interfaces de usuario",
       "relevantes": 9,
+      "rerank": {
+        "precision": 0.1,
+        "recall": 0.1111,
+        "map": 0.0503,
+        "ndcg": 0.0909
+      },
       "hibrido": {
         "precision": 0.1,
         "recall": 0.1111,
@@ -162,11 +204,17 @@
     {
       "consulta": "pruebas de software y aseguramiento de calidad",
       "relevantes": 23,
+      "rerank": {
+        "precision": 0.9,
+        "recall": 0.3913,
+        "map": 0.5828,
+        "ndcg": 0.9266
+      },
       "hibrido": {
-        "precision": 0.7,
-        "recall": 0.3043,
-        "map": 0.5252,
-        "ndcg": 0.7752
+        "precision": 0.9,
+        "recall": 0.3913,
+        "map": 0.5865,
+        "ndcg": 0.9337
       },
       "semantico": {
         "precision": 0.7,
@@ -175,20 +223,26 @@
         "ndcg": 0.6067
       },
       "lexico": {
-        "precision": 0.6,
-        "recall": 0.2609,
-        "map": 0.4858,
-        "ndcg": 0.6759
+        "precision": 1.0,
+        "recall": 0.4348,
+        "map": 0.5854,
+        "ndcg": 1.0
       }
     },
     {
       "consulta": "desarrollador python remoto",
       "relevantes": 54,
+      "rerank": {
+        "precision": 0.6,
+        "recall": 0.1111,
+        "map": 0.3442,
+        "ndcg": 0.6429
+      },
       "hibrido": {
-        "precision": 0.1,
-        "recall": 0.0185,
-        "map": 0.3151,
-        "ndcg": 0.1389
+        "precision": 0.5,
+        "recall": 0.0926,
+        "map": 0.3251,
+        "ndcg": 0.4666
       },
       "semantico": {
         "precision": 0.4,
@@ -197,15 +251,21 @@
         "ndcg": 0.4545
       },
       "lexico": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "map": 0.2589,
-        "ndcg": 0.0
+        "precision": 0.6,
+        "recall": 0.1111,
+        "map": 0.2885,
+        "ndcg": 0.5658
       }
     },
     {
       "consulta": "protección de sistemas y análisis de vulnerabilidades",
       "relevantes": 19,
+      "rerank": {
+        "precision": 0.6,
+        "recall": 0.3158,
+        "map": 0.402,
+        "ndcg": 0.5926
+      },
       "hibrido": {
         "precision": 0.8,
         "recall": 0.4211,
@@ -228,10 +288,16 @@
     {
       "consulta": "modelos predictivos e inteligencia artificial",
       "relevantes": 86,
+      "rerank": {
+        "precision": 1.0,
+        "recall": 0.1163,
+        "map": 0.5033,
+        "ndcg": 1.0
+      },
       "hibrido": {
         "precision": 0.9,
         "recall": 0.1047,
-        "map": 0.496,
+        "map": 0.4993,
         "ndcg": 0.9364
       },
       "semantico": {
@@ -243,13 +309,19 @@
       "lexico": {
         "precision": 1.0,
         "recall": 0.1163,
-        "map": 0.2387,
+        "map": 0.251,
         "ndcg": 1.0
       }
     },
     {
       "consulta": "residencia profesional en sistemas con esquema mixto casa y oficina",
       "relevantes": 1,
+      "rerank": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "map": 0.0033,
+        "ndcg": 0.0
+      },
       "hibrido": {
         "precision": 0.0,
         "recall": 0.0,
@@ -272,10 +344,16 @@
     {
       "consulta": "remote backend engineer node",
       "relevantes": 10,
+      "rerank": {
+        "precision": 0.3,
+        "recall": 0.3,
+        "map": 0.342,
+        "ndcg": 0.4252
+      },
       "hibrido": {
         "precision": 0.3,
         "recall": 0.3,
-        "map": 0.3502,
+        "map": 0.3498,
         "ndcg": 0.4323
       },
       "semantico": {
@@ -287,18 +365,24 @@
       "lexico": {
         "precision": 0.2,
         "recall": 0.2,
-        "map": 0.3204,
+        "map": 0.3206,
         "ndcg": 0.359
       }
     },
     {
       "consulta": "administración de bases de datos relacionales",
       "relevantes": 19,
+      "rerank": {
+        "precision": 0.4,
+        "recall": 0.2105,
+        "map": 0.196,
+        "ndcg": 0.3165
+      },
       "hibrido": {
         "precision": 0.3,
         "recall": 0.1579,
-        "map": 0.164,
-        "ndcg": 0.2547
+        "map": 0.2254,
+        "ndcg": 0.3597
       },
       "semantico": {
         "precision": 0.3,
@@ -309,8 +393,400 @@
       "lexico": {
         "precision": 0.2,
         "recall": 0.1053,
-        "map": 0.1063,
-        "ndcg": 0.1884
+        "map": 0.1529,
+        "ndcg": 0.2863
+      }
+    },
+    {
+      "consulta": "ingeniero de datos con spark y pipelines ETL",
+      "relevantes": 29,
+      "rerank": {
+        "precision": 0.6,
+        "recall": 0.2069,
+        "map": 0.4211,
+        "ndcg": 0.5716
+      },
+      "hibrido": {
+        "precision": 0.6,
+        "recall": 0.2069,
+        "map": 0.419,
+        "ndcg": 0.6141
+      },
+      "semantico": {
+        "precision": 0.3,
+        "recall": 0.1034,
+        "map": 0.2087,
+        "ndcg": 0.2903
+      },
+      "lexico": {
+        "precision": 0.5,
+        "recall": 0.1724,
+        "map": 0.4106,
+        "ndcg": 0.5447
+      }
+    },
+    {
+      "consulta": "data engineer cloud pipelines",
+      "relevantes": 78,
+      "rerank": {
+        "precision": 0.7,
+        "recall": 0.0897,
+        "map": 0.5109,
+        "ndcg": 0.7386
+      },
+      "hibrido": {
+        "precision": 0.7,
+        "recall": 0.0897,
+        "map": 0.4963,
+        "ndcg": 0.5965
+      },
+      "semantico": {
+        "precision": 0.4,
+        "recall": 0.0513,
+        "map": 0.398,
+        "ndcg": 0.5175
+      },
+      "lexico": {
+        "precision": 0.7,
+        "recall": 0.0897,
+        "map": 0.4765,
+        "ndcg": 0.6403
+      }
+    },
+    {
+      "consulta": "desarrollador de interfaces con react y typescript",
+      "relevantes": 22,
+      "rerank": {
+        "precision": 0.4,
+        "recall": 0.1818,
+        "map": 0.3168,
+        "ndcg": 0.4545
+      },
+      "hibrido": {
+        "precision": 0.5,
+        "recall": 0.2273,
+        "map": 0.2901,
+        "ndcg": 0.3975
+      },
+      "semantico": {
+        "precision": 0.2,
+        "recall": 0.0909,
+        "map": 0.1298,
+        "ndcg": 0.3052
+      },
+      "lexico": {
+        "precision": 0.4,
+        "recall": 0.1818,
+        "map": 0.393,
+        "ndcg": 0.3031
+      }
+    },
+    {
+      "consulta": "aplicaciones para iphone en swift",
+      "relevantes": 13,
+      "rerank": {
+        "precision": 0.9,
+        "recall": 0.6923,
+        "map": 0.7571,
+        "ndcg": 0.9364
+      },
+      "hibrido": {
+        "precision": 0.9,
+        "recall": 0.6923,
+        "map": 0.7494,
+        "ndcg": 0.9337
+      },
+      "semantico": {
+        "precision": 0.7,
+        "recall": 0.5385,
+        "map": 0.6065,
+        "ndcg": 0.7968
+      },
+      "lexico": {
+        "precision": 0.8,
+        "recall": 0.6154,
+        "map": 0.7195,
+        "ndcg": 0.858
+      }
+    },
+    {
+      "consulta": "contenedores y orquestación con kubernetes",
+      "relevantes": 22,
+      "rerank": {
+        "precision": 0.5,
+        "recall": 0.2273,
+        "map": 0.4133,
+        "ndcg": 0.427
+      },
+      "hibrido": {
+        "precision": 0.5,
+        "recall": 0.2273,
+        "map": 0.4259,
+        "ndcg": 0.5239
+      },
+      "semantico": {
+        "precision": 0.1,
+        "recall": 0.0455,
+        "map": 0.0825,
+        "ndcg": 0.0851
+      },
+      "lexico": {
+        "precision": 0.6,
+        "recall": 0.2727,
+        "map": 0.3981,
+        "ndcg": 0.5266
+      }
+    },
+    {
+      "consulta": "infraestructura como código terraform",
+      "relevantes": 48,
+      "rerank": {
+        "precision": 1.0,
+        "recall": 0.2083,
+        "map": 0.6637,
+        "ndcg": 1.0
+      },
+      "hibrido": {
+        "precision": 1.0,
+        "recall": 0.2083,
+        "map": 0.6766,
+        "ndcg": 1.0
+      },
+      "semantico": {
+        "precision": 0.6,
+        "recall": 0.125,
+        "map": 0.3035,
+        "ndcg": 0.6595
+      },
+      "lexico": {
+        "precision": 1.0,
+        "recall": 0.2083,
+        "map": 0.7097,
+        "ndcg": 1.0
+      }
+    },
+    {
+      "consulta": "visualización de datos y tableros de inteligencia de negocio",
+      "relevantes": 28,
+      "rerank": {
+        "precision": 0.6,
+        "recall": 0.2143,
+        "map": 0.3067,
+        "ndcg": 0.6313
+      },
+      "hibrido": {
+        "precision": 0.4,
+        "recall": 0.1429,
+        "map": 0.2489,
+        "ndcg": 0.361
+      },
+      "semantico": {
+        "precision": 0.4,
+        "recall": 0.1429,
+        "map": 0.1842,
+        "ndcg": 0.3063
+      },
+      "lexico": {
+        "precision": 0.3,
+        "recall": 0.1071,
+        "map": 0.2256,
+        "ndcg": 0.4249
+      }
+    },
+    {
+      "consulta": "automatización de pruebas con selenium",
+      "relevantes": 23,
+      "rerank": {
+        "precision": 0.9,
+        "recall": 0.3913,
+        "map": 0.5553,
+        "ndcg": 0.8611
+      },
+      "hibrido": {
+        "precision": 0.9,
+        "recall": 0.3913,
+        "map": 0.6092,
+        "ndcg": 0.9216
+      },
+      "semantico": {
+        "precision": 0.6,
+        "recall": 0.2609,
+        "map": 0.3761,
+        "ndcg": 0.6429
+      },
+      "lexico": {
+        "precision": 0.9,
+        "recall": 0.3913,
+        "map": 0.5371,
+        "ndcg": 0.9052
+      }
+    },
+    {
+      "consulta": "ciberseguridad y respuesta a incidentes",
+      "relevantes": 19,
+      "rerank": {
+        "precision": 0.4,
+        "recall": 0.2105,
+        "map": 0.5459,
+        "ndcg": 0.5321
+      },
+      "hibrido": {
+        "precision": 0.8,
+        "recall": 0.4211,
+        "map": 0.5891,
+        "ndcg": 0.7511
+      },
+      "semantico": {
+        "precision": 0.8,
+        "recall": 0.4211,
+        "map": 0.6306,
+        "ndcg": 0.8205
+      },
+      "lexico": {
+        "precision": 0.6,
+        "recall": 0.3158,
+        "map": 0.4835,
+        "ndcg": 0.6429
+      }
+    },
+    {
+      "consulta": "deep learning engineer pytorch",
+      "relevantes": 24,
+      "rerank": {
+        "precision": 0.8,
+        "recall": 0.3333,
+        "map": 0.9121,
+        "ndcg": 0.8701
+      },
+      "hibrido": {
+        "precision": 1.0,
+        "recall": 0.4167,
+        "map": 0.9797,
+        "ndcg": 1.0
+      },
+      "semantico": {
+        "precision": 0.7,
+        "recall": 0.2917,
+        "map": 0.4033,
+        "ndcg": 0.7792
+      },
+      "lexico": {
+        "precision": 1.0,
+        "recall": 0.4167,
+        "map": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    {
+      "consulta": "full stack developer javascript",
+      "relevantes": 27,
+      "rerank": {
+        "precision": 1.0,
+        "recall": 0.3704,
+        "map": 0.7294,
+        "ndcg": 1.0
+      },
+      "hibrido": {
+        "precision": 1.0,
+        "recall": 0.3704,
+        "map": 0.7101,
+        "ndcg": 1.0
+      },
+      "semantico": {
+        "precision": 0.8,
+        "recall": 0.2963,
+        "map": 0.4515,
+        "ndcg": 0.8512
+      },
+      "lexico": {
+        "precision": 1.0,
+        "recall": 0.3704,
+        "map": 0.6981,
+        "ndcg": 1.0
+      }
+    },
+    {
+      "consulta": "programación de sistemas embebidos en c++",
+      "relevantes": 31,
+      "rerank": {
+        "precision": 0.8,
+        "recall": 0.2581,
+        "map": 0.625,
+        "ndcg": 0.8482
+      },
+      "hibrido": {
+        "precision": 0.8,
+        "recall": 0.2581,
+        "map": 0.5992,
+        "ndcg": 0.8116
+      },
+      "semantico": {
+        "precision": 0.6,
+        "recall": 0.1935,
+        "map": 0.2577,
+        "ndcg": 0.6805
+      },
+      "lexico": {
+        "precision": 0.8,
+        "recall": 0.2581,
+        "map": 0.6344,
+        "ndcg": 0.7917
+      }
+    },
+    {
+      "consulta": "senior data scientist",
+      "relevantes": 52,
+      "rerank": {
+        "precision": 0.6,
+        "recall": 0.1154,
+        "map": 0.3872,
+        "ndcg": 0.6719
+      },
+      "hibrido": {
+        "precision": 0.7,
+        "recall": 0.1346,
+        "map": 0.3881,
+        "ndcg": 0.7191
+      },
+      "semantico": {
+        "precision": 0.5,
+        "recall": 0.0962,
+        "map": 0.2901,
+        "ndcg": 0.577
+      },
+      "lexico": {
+        "precision": 0.6,
+        "recall": 0.1154,
+        "map": 0.3555,
+        "ndcg": 0.6688
+      }
+    },
+    {
+      "consulta": "trabajo remoto en la nube con aws",
+      "relevantes": 34,
+      "rerank": {
+        "precision": 0.6,
+        "recall": 0.1765,
+        "map": 0.3594,
+        "ndcg": 0.684
+      },
+      "hibrido": {
+        "precision": 0.6,
+        "recall": 0.1765,
+        "map": 0.3502,
+        "ndcg": 0.6754
+      },
+      "semantico": {
+        "precision": 0.3,
+        "recall": 0.0882,
+        "map": 0.1262,
+        "ndcg": 0.1993
+      },
+      "lexico": {
+        "precision": 0.4,
+        "recall": 0.1176,
+        "map": 0.3655,
+        "ndcg": 0.5541
       }
     }
   ]
